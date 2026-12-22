@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gateway LAB オフィス留学</title>
+<meta name="description" content="Gateway LAB オフィス留学の参加者アプリ">
+<meta name="theme-color" content="#0e1a5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gateway LAB">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Gateway LAB オフィス留学">
+<meta property="og:image" content="thumb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#0a1330);--card:light-dark(#fff,#121e45);--ink:light-dark(#0e1a5c,#eaf2ff);--mute:light-dark(#5b6890,#9fb0d8);
+--blue:#02a0fc;--blue2:light-dark(#0080d0,#4cc0ff);--navy:#0e1a5c;--yel:#ffd166;--coral:#ff5c3a;--ok:#18a874;--line:light-dark(#dbe6f3,#24346a);--soft:light-dark(#e6f5ff,#16295c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2,h3,.lx{font-family:Lexend,"Zen Kaku Gothic New",sans-serif;line-height:1.15;margin:0}
+h2{font-size:22px;margin:28px 0 12px}h3{font-size:17px}
+h2.pg{font-size:28px;margin-top:20px}
+a{color:var(--blue2)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:700;background:var(--soft);color:var(--ink)}
+button.pri{background:var(--blue);color:#fff}button.dark{background:var(--navy);color:#fff}button.ghost{background:transparent;border:1.5px solid var(--line)}
+button.sm{min-height:36px;padding:4px 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;min-height:44px}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:1000px;margin:0 auto}
+header.top img{width:34px;height:34px}
+header.top b{font-family:Lexend;font-size:19px;letter-spacing:.04em;display:block;line-height:1}
+header.top span.s{font-size:12px;color:var(--mute);font-weight:700}
+header.top .me{margin-left:auto;font-size:14px;color:var(--mute);text-align:right}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:24px;padding-bottom:28px;position:relative;z-index:1}
+.hero svg.cloud{position:absolute;right:-30px;bottom:-8px;width:340px;z-index:0}
+.hero .date{font-family:Lexend;font-size:15px;opacity:.9}
+.hero h1{font-size:clamp(28px,6vw,44px);margin:6px 0 6px}
+.pill{display:inline-block;background:var(--yel);color:var(--navy);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;margin-right:6px}
+.ck{margin-top:18px;background:#fff;color:var(--navy);border-radius:22px;padding:18px;max-width:540px;box-shadow:0 10px 30px #0a3c7a33}
+.ck .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ck .big{flex:1 1 200px;font-size:19px;min-height:58px}
+.ck .t{font-family:Lexend;font-size:28px;font-weight:700}
+.ck small{color:#5b6890}
+.ck img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.card{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line)}
+.list{display:grid;gap:10px}
+.ms{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:start}
+.ms .tm{font-family:Lexend;font-weight:600;font-size:14px;color:var(--blue2);padding-top:2px}
+.ms .tm small{display:block;color:var(--mute);font-weight:400}
+.ms h3{font-size:16px}
+.ms p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.lead{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;background:var(--soft);border-radius:99px;padding:2px 10px 2px 3px}
+.lead i{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-style:normal;display:grid;place-items:center;font-size:12px;font-family:Lexend}
+.tick{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--line);background:transparent;font-size:20px;color:transparent;flex:none}
+.tick.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.done h3{text-decoration:line-through;opacity:.6}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;max-width:130px;text-align:center;text-decoration:none;color:var(--mute);font-size:12px;font-weight:700;padding:8px 2px 10px;min-height:56px}
+nav.tabs a svg{display:block;margin:0 auto 2px;width:24px;height:24px}
+nav.tabs a.on{color:var(--blue2)}
+.view{display:none}.view.on{display:block}
+.bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}.bar b{display:block;height:100%;background:var(--blue);border-radius:99px}
+.chk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border:0}
+.chk p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.badge{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--soft);color:var(--blue2);margin-left:6px;white-space:nowrap;display:inline-block}
+.badge.ok{background:#d9f5ea;color:#0b7a52}.badge.warn{background:#ffe3d9;color:#b8401c}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.sheet{position:fixed;inset:0;background:#0a1330aa;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px 28px}
+@media(min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:24px}}
+.shot{display:grid;place-items:center;border:2px dashed var(--line);border-radius:18px;min-height:160px;text-align:center;color:var(--mute);cursor:pointer;overflow:hidden;position:relative}
+.shot img{width:100%;max-height:300px;object-fit:cover}
+.shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.code{font-family:Lexend;font-size:clamp(60px,14vw,110px);font-weight:700;letter-spacing:.12em;color:var(--blue2);line-height:1}
+.att{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.att:last-child{border:0}
+.att img{width:48px;height:48px;border-radius:10px;object-fit:cover;cursor:zoom-in}
+.att .who{font-weight:700}.att .who small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ref{font-size:14px;background:var(--soft);border-radius:12px;padding:8px 12px;margin-top:6px;white-space:pre-wrap}
+.ref.fb{background:#fff4d6;color:#5a4200}
+.note{font-size:13px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;z-index:80;display:none;max-width:90vw}
+.ph{display:grid;gap:8px}
+.ph div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.ph b{font-family:Lexend;display:block}.ph span{font-size:14px;color:var(--mute)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.mrow:last-child{border:0}
+.zoom{position:fixed;inset:0;background:#000d;z-index:70;display:none;place-items:center}.zoom img{max-width:94vw;max-height:88vh;border-radius:12px}
+.phrase{background:var(--navy);color:#fff;border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:14px}
+.phrase b{font-family:Lexend;font-size:19px;display:block;line-height:1.3}.phrase span{font-size:14px;opacity:.85}
+.phrase button{background:var(--yel);color:var(--navy);width:48px;height:48px;border-radius:50%;padding:0}
+.sos{position:fixed;right:14px;bottom:88px;z-index:30;background:var(--coral);color:#fff;border-radius:99px;min-height:52px;padding:0 18px;font-family:Lexend;box-shadow:0 6px 20px #ff5c3a66}
+.modebar{background:var(--yel);color:var(--navy);padding:8px 0;font-size:14px;font-weight:700}.modebar.staff{background:var(--navy);color:#fff}.modebar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.modebar input{width:auto;min-height:36px;padding:4px 8px}.modebar span{margin-right:auto}
+.sosbar{background:var(--coral);color:#fff;padding:10px 16px;font-weight:700}
+.sosbar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:4px 12px;font-size:14px;border-radius:99px}
+.chips button.on{background:var(--navy);color:#fff}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.bdg{width:86px;text-align:center;font-size:12px;font-weight:700;color:var(--mute)}
+.bdg i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 4px;border-radius:50%;background:var(--soft);font-style:normal;font-family:Lexend;font-size:20px;color:var(--mute)}
+.bdg.on i{background:var(--yel);color:var(--navy)}.bdg.on{color:var(--ink)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;background:var(--blue);color:#fff;border-radius:16px;padding:6% 7%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.slide:nth-child(even){background:var(--navy)}
+.slide h3{font-size:clamp(18px,4vw,30px);margin-bottom:10px}
+.slide p{margin:0;font-size:clamp(13px,2.4vw,18px);white-space:pre-wrap;line-height:1.45}
+.lv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px}
+.lv .b2{display:grid;gap:3px}.lv .b2 div{height:10px;border-radius:99px;background:var(--line)}.lv .b2 div b{display:block;height:100%;border-radius:99px;background:var(--mute)}.lv .b2 div+div b{background:var(--blue)}
+.scale{display:flex;gap:6px}.scale label{margin:0;flex:1}.scale input{position:absolute;opacity:0}.scale span{display:grid;place-items:center;min-height:44px;border-radius:12px;border:1.5px solid var(--line);font-family:Lexend;font-weight:700;cursor:pointer}
+.scale input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.scale input:focus-visible+span{outline:3px solid var(--yel)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);min-height:0}
+.step b{font-family:Lexend;font-size:13px;color:var(--blue2)}.step span{font-size:13px;line-height:1.3}.step em{font-style:normal;margin:4px 0 0}
+.step.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+@media(max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fs{border:0;padding:0;margin:14px 0 0}.fs legend{font-weight:700;font-size:14px;margin-bottom:6px;padding:0}
+.opt{margin:0;font-weight:400}.opt input{position:absolute;opacity:0}.opt span{display:inline-block;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);cursor:pointer;font-size:15px}
+.opt input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}.opt input:focus-visible+span{outline:3px solid var(--yel)}
+canvas.sig{width:100%;max-width:420px;aspect-ratio:600/180;background:#fff;border:2px dashed var(--line);border-radius:12px;touch-action:none;display:block}
+.docs{display:grid;gap:8px}.docs a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.docs a b{font-family:Lexend;color:var(--blue2)}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumbs figure{margin:0;width:110px;font-size:12px;color:var(--mute)}.thumbs img{width:110px;height:150px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+.cert img{width:100%;border-radius:12px;border:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.arr{background:var(--soft);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.arr img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.arr .big{font-family:Lexend;font-size:24px;font-weight:700}
+.gd{display:grid;gap:10px}.gd details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+.gd p,.gd ul{margin:4px 0 10px;font-size:15px}
+.loc{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:var(--line,#eef);font-size:14px}.loc.ok{background:#e3f7ea;color:#14633a}.loc.warn{background:#fff1e6;color:#a1440f}
+</style>
+</head>
+<body>
+<div id="modeBar"></div><div id="sosBar"></div>
+<header class="top"><img src="mark.png" alt=""><div><b>GATEWAY LAB</b><span class="s">オフィス留学</span></div><div class="me" id="meBox">読み込み中…</div></header>
+
+<div id="gate" class="wrap" style="display:none"></div>
+
+<!-- TODAY -->
+<section class="view" id="v-today">
+  <div class="hero">
+    <svg class="cloud" viewBox="0 0 340 120" aria-hidden="true"><path d="M40 120a46 46 0 0 1 86-22 60 60 0 0 1 112-24 52 52 0 0 1 102 10v36z" fill="#fff" opacity=".22"/><path d="M120 120a34 34 0 0 1 64-16 44 44 0 0 1 84-18 40 40 0 0 1 72 8v26z" fill="#fff" opacity=".35"/></svg>
+    <div class="wrap">
+      <div class="date" id="tDate"></div>
+      <h1 id="tHello">ようこそ</h1>
+      <div id="tSub"></div>
+      <div class="ck" id="ckBox"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="phrase" id="tPhrase"></div>
+    <div id="tLunch"></div>
+    <h2>今日のミッション</h2>
+    <div class="list" id="tMissions"></div>
+  </div>
+</section>
+
+<!-- PREP -->
+<section class="view" id="v-docs"><div class="wrap">
+  <p style="margin:16px 0 0"><a href="#prep">← 準備にもどる</a></p>
+  <h2 class="pg">参加書類</h2>
+  <p class="note">4つの書類を、このアプリで記入・署名して提出できます。紙やPDFで送る必要はありません。</p>
+  <div class="card" style="border:2px solid var(--yel)"><h3>PDFや紙ですでに書いた方へ</h3>
+    <p class="note" style="margin:4px 0 0">記入・署名ずみの書類を、写真かPDFでそのまま提出できます。下で入力する必要はありません。</p>
+    <label for="upKey">どの書類？</label><select id="upKey"></select>
+    <label for="upFile">写真またはPDF（複数OK）</label><input type="file" id="upFile" accept="image/*,application/pdf" multiple>
+    <button class="pri" id="upGo" style="margin-top:10px">提出する</button>
+    <div id="upList" style="margin-top:12px"></div></div>
+  <details id="dApp" open style="margin-top:20px"><summary style="font-size:20px;font-family:Lexend">アプリで記入する</summary>
+  <div class="steps" id="dSteps" style="margin-top:10px"></div>
+  <div id="dBody" style="margin-top:14px"></div></details>
+</div></section>
+
+<section class="view" id="v-prep"><div class="wrap">
+  <h2 class="pg">参加までの準備</h2>
+  <div id="pDocs"></div>
+  <div id="pArr"></div>
+  <div class="card" id="pTop" style="margin-top:14px"></div>
+  <div class="card" style="margin-top:14px" id="pList"></div>
+  <p class="note">航空券と滞在先は、ご自身で予約・お支払いをお願いします。会社は予約や代金の受け取りをしません。探し方は Juu に聞けます。</p>
+  <h2>初日の流れ</h2>
+  <div class="list" id="pDay1"></div>
+  <h2>英語のいまの自分</h2>
+  <div id="pLevel"></div>
+  <h2>マニラ生活ガイド</h2>
+  <div class="gd" id="pGuide"></div>
+</div></section>
+
+<!-- LOG -->
+<section class="view" id="v-log"><div class="wrap">
+  <h2 class="pg">わたしの記録</h2>
+  <div class="card" id="lTop"></div>
+  <h2>ランチ仲間バッジ</h2>
+  <div class="card" id="lLunch"></div>
+  <h2 id="lRepH">週報</h2>
+  <div class="list" id="lRep"></div>
+  <h2>毎日のふりかえり</h2>
+  <div class="list" id="lList"></div>
+</div></section>
+
+<!-- PRESENT -->
+<section class="view" id="v-pres"><div class="wrap">
+  <h2 class="pg">最終発表と修了</h2>
+  <p class="note">4週目の定例ミーティングで、学んだことと改善のアイデアを英語で発表します。毎日のふりかえりから少しずつ作れます。</p>
+  <div class="card" id="prForm"></div>
+  <h2>スライドのイメージ</h2>
+  <div class="slides" id="prSlides"></div>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="ghost sm" data-sl="-1" aria-label="前へ">←</button><button class="ghost sm" data-sl="1" aria-label="次へ">→</button></div>
+  <h2>英語の変化</h2>
+  <div id="prLevel"></div>
+  <h2>修了証</h2>
+  <div class="card cert" id="prCert"></div>
+  <h2>アンケート</h2>
+  <div class="card" id="prSurvey"></div>
+</div></section>
+
+<!-- INFO -->
+<section class="view" id="v-info"><div class="wrap">
+  <h2 class="pg">困ったときは</h2>
+  <div class="grid2">
+    <div class="card"><h3>連絡先</h3><div id="iContacts" class="ph" style="margin-top:10px"></div>
+      <div class="ph" style="margin-top:8px"><div><b>911</b><span>フィリピンの緊急通報（警察・消防・救急）</span></div><div><b>+63-2-8551-5710</b><span>在フィリピン日本国大使館（代表）</span></div></div></div>
+    <div class="card"><h3>オフィス</h3><p style="margin:8px 0">M.S.LAB INC.<br>Unit 1507 The Orient Square, Don F. Ortigas Jr. Road, Ortigas Center, Pasig</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=The+Orient+Square+Ortigas+Pasig">Googleマップで開く</a>
+      <p class="note" style="margin-top:10px" id="iHours"></p>
+      <p class="note">普段は英語。困ったとき、緊急のときは日本語でOKです。</p></div>
+  </div>
+  <h2>よく使う英語</h2>
+  <div class="ph" id="iPhr"></div>
+  <h2>オフィスでの約束</h2>
+  <div class="card"><ul style="margin:0;padding-left:20px">
+    <li>遅れる・休むときは、先に Juu へ連絡</li>
+    <li>オフィスの画面や資料を撮るときは、先に許可をもらう</li>
+    <li>公開されていない話は SNS に書かない</li>
+    <li>体調が悪いときは、すぐに知らせる（右下の SOS）</li>
+  </ul></div>
+  <h2>アカウント</h2>
+  <div class="card"><p class="note" style="margin:0 0 8px" id="iAcct"></p><button class="ghost" id="iLogout">ログアウト</button></div>
+</div></section>
+
+<!-- ADMIN -->
+<section class="view" id="v-admin"><div class="wrap">
+  <h2 class="pg">Staff board <span class="note">スタッフ用</span></h2>
+  <div id="aSos"></div>
+  <div class="grid2">
+    <div class="card"><h3>Office code / 今日のコード</h3>
+      <p class="note">Only used when the office location is not set. / オフィスの位置を設定していないときだけ使います。</p>
+      <div class="code" id="aCode">----</div>
+      <button class="pri" id="aCodeBtn" style="margin-top:10px">Make today's code / 今日のコードを作る</button></div>
+    <div class="card"><h3>Today's check-ins / 今日の出欠</h3><div id="aAtt"></div></div>
+  </div>
+
+  <h2>Missions / ミッション</h2>
+  <div class="grid2">
+    <form class="card" id="mForm">
+      <h3 id="mFormT">Add a mission / ミッションを追加</h3>
+      <label for="mDate">Date / 日付</label><input type="date" id="mDate">
+      <label><input type="checkbox" id="mDaily"> Every day / 毎日</label>
+      <div class="grid2" style="gap:8px"><div><label for="mTime">Start / 開始</label><input type="time" id="mTime"></div><div><label for="mEnd">End / 終了</label><input type="time" id="mEnd"></div></div>
+      <label for="mTitle">Title / やること</label><input id="mTitle" required placeholder="例：Claresとシャドーイング">
+      <label for="mDetail">Detail / くわしく</label><textarea id="mDetail"></textarea>
+      <label for="mLead">Person in charge / 担当</label><input id="mLead" list="leadList" placeholder="例：Clares"><datalist id="leadList"></datalist>
+      <label for="mFor">For / 対象</label><select id="mFor"></select>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="pri" type="submit">Save / 保存</button><button type="button" class="ghost" id="mCancel" style="display:none">Cancel</button></div>
+    </form>
+    <div class="card"><div style="display:flex;gap:8px;align-items:center"><h3 style="flex:1">List / 一覧</h3><input type="date" id="mView" style="width:auto"></div><div id="mList"></div></div>
+  </div>
+
+  <h2>People / メンバー</h2>
+  <p class="note">Only the owner can change roles. / 役割を変えられるのはオーナーだけです。</p>
+  <div class="grid2" id="aPeople"></div>
+
+  <h2>Settings / 設定</h2>
+  <form class="card" id="sForm">
+    <div class="grid2" style="gap:8px"><div><label for="sStart">Office start / 開始時刻</label><input type="time" id="sStart"></div><div><label for="sEnd">Office end / 終了時刻</label><input type="time" id="sEnd"></div></div>
+    <label for="sContacts">Contacts / 連絡先（1行に1人：名前 | 役割 | 電話）</label>
+    <textarea id="sContacts" rows="4" placeholder="Juu | Program Coordinator | +63 ..."></textarea>
+    <label for="sDue">Document & payment deadline / 書類と支払いの期限</label><input type="date" id="sDue">
+    <label for="sZoom">Online morning Zoom link / オンライン参加の朝のZoom</label><input id="sZoom" type="url" placeholder="https://zoom.us/j/...">
+    <label for="sLunch">Lunch buddies / ランチ仲間の候補（カンマ区切り）</label><input id="sLunch" placeholder="Clares, Rielle, Juu">
+    <label>Office location for check-in / チェックインに使うオフィスの位置</label>
+    <p class="note" style="margin:0 0 6px">Press the button while you are inside the office. / オフィスの中でボタンを押してください。</p>
+    <div class="grid2" style="gap:8px;grid-template-columns:1fr 1fr 90px"><input id="sLat" inputmode="decimal" placeholder="lat 14.58…" aria-label="latitude"><input id="sLng" inputmode="decimal" placeholder="lng 121.06…" aria-label="longitude"><input id="sRad" inputmode="numeric" placeholder="200" aria-label="radius (m)"></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button type="button" class="ghost" id="sHere">📍 Use my location now / 今いる場所にする</button><span class="note" id="sHereNote">Radius (m) / はんい（メートル）: 200 is a good start</span></div>
+    <button class="pri" type="submit" style="margin-top:12px">Save / 保存</button>
+  </form>
+  <h2>History / 出欠の記録</h2>
+  <div class="card"><p class="note">Copy all check-ins as a table for Sheets or Excel. / 全記録を表としてコピー</p><button id="aCsv">Copy table / 表をコピー</button></div>
+</div></section>
+
+<button class="sos" id="sosBtn" style="display:none">SOS</button>
+<nav class="tabs" id="tabs"></nav>
+
+<!-- CHECK-IN SHEET -->
+<div class="sheet" id="sh"><div class="in" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <h2 id="shT" style="margin-top:0">チェックイン</h2>
+  <p class="note" id="shSub"></p>
+  <p class="loc" id="shLoc" style="display:none"></p>
+  <div class="shot" id="shot"><span id="shotTxt"></span><input type="file" id="shFile" accept="image/*" capture="user" aria-label="写真"></div>
+  <div id="shInPart">
+    <div id="shCodeBox"><label for="shCode">今日のコード（Juu の iPad に出ています）</label>
+    <input id="shCode" inputmode="numeric" maxlength="4" placeholder="4けたの数字"></div>
+    <label for="shNote">今日やること（英語で一言）</label>
+    <input id="shNote" placeholder="Today, I will shadow Clares.">
+  </div>
+  <div id="shOutPart">
+    <p class="note" style="margin:12px 0 0">3行のふりかえり（英語で。週報と最終発表のもとになります）</p>
+    <label for="shL1">Today I learned…</label><input id="shL1">
+    <label for="shL2">I shadowed … and…</label><input id="shL2">
+    <label for="shL3">Tomorrow I want to…</label><input id="shL3">
+  </div>
+  <div style="display:flex;gap:8px;margin-top:18px"><button class="ghost" id="shX">やめる</button><button class="pri" id="shGo" style="flex:1">送る</button></div>
+</div></div>
+
+<!-- SOS SHEET -->
+<div class="sheet" id="sosSh"><div class="in" role="dialog" aria-modal="true" aria-labelledby="sosT">
+  <h2 id="sosT" style="margin-top:0;color:var(--coral)">SOS　スタッフに知らせる</h2>
+  <p style="margin:0 0 8px">命にかかわるときは、先に <b>911</b> に電話してください。</p>
+  <div class="chips" id="sosKinds"></div>
+  <label for="sosMsg">ひとこと（日本語でOK）</label><textarea id="sosMsg" placeholder="例：熱っぽいので今日は休みたいです"></textarea>
+  <p class="note">スタッフがアプリを開いているときに赤く表示されます。急ぐときは電話もしてください。</p>
+  <div class="ph" id="sosTel"></div>
+  <div style="display:flex;gap:8px;margin-top:16px"><button class="ghost" id="sosX">やめる</button><button class="pri" id="sosGo" style="flex:1;background:var(--coral)">知らせる</button></div>
+</div></div>
+
+<!-- JOIN SHEET -->
+<div class="sheet" id="jn"><form class="in" id="jForm">
+  <img src="mark.png" alt="" style="width:56px"><h2 style="margin-top:8px">オフィス留学へようこそ</h2>
+  <p class="note">最初に一度だけ登録します。スタッフの方は、登録後にオーナーが役割を変えます。</p>
+  <label for="jName">呼び名</label><input id="jName" required placeholder="例：ひな">
+  <label for="jRole">参加のしかた</label>
+  <select id="jRole"><option value="participant">オフィス留学（マニラ・4週間）</option><option value="online">オンライン・オフィス留学（1週間）</option></select>
+  <div id="jDates" class="grid2" style="gap:8px"><div><label for="jStart">開始日</label><input type="date" id="jStart"></div><div><label for="jEnd">終了日</label><input type="date" id="jEnd"></div></div>
+  <button class="pri" type="submit" style="width:100%;margin-top:18px">はじめる</button>
+</form></div>
+
+<div class="zoom" id="zoom"><img alt="" id="zoomImg"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="gl.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TZ='Asia/Manila';
+const dkey=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const hm=t=>t?new Intl.DateTimeFormat('ja-JP',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(new Date(t)):'';
+const jdate=k=>{if(!k)return'';const [y,m,d]=k.split('-').map(Number);const w='日月火水木金土'[new Date(Date.UTC(y,m-1,d)).getUTCDay()];return `${m}月${d}日（${w}）`};
+const edate=k=>{if(!k)return'';const [y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})};
+const dnum=k=>{const [y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)};
+const img=id=>GL.img(id);
+function ckBadge(x,lang){if(!x)return '';const en=lang==='en';
+  if(x.near===true)return `<span class="badge">📍 ${en?'office':'オフィスで確認'}${en&&x.dist!=null?' '+x.dist+'m':''}</span>`;
+  if(x.near===false)return `<span class="badge warn">📍 ${en?'away '+(x.dist>=1000?(x.dist/1000).toFixed(1)+'km':x.dist+'m'):'オフィスの外'}</span>`;
+  if(x.loc)return `<span class="badge warn">${en?'no location':'位置情報なし'}</span>`;
+  if(!x.codeOk)return `<span class="badge warn">${en?'no code':'コード未確認'}</span>`;return ''}
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'たった今':m<60?m+'分前':Math.round(m/60)+'時間前'};
+
+/* ---------- content ---------- */
+const MARK='data:image/png;base64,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';
+const WEEKS=['見て慣れる','手を動かす','挑戦する','発表する'];
+const PREP=[
+ {k:'form',t:'書類1　参加申込フォームを送る',h:'記入して、写真かPDFで国分へ。',on:1},
+ {k:'consent',t:'書類3　参加同意書に署名して送る',h:'書類2の参加規約を読んでから。',on:1},
+ {k:'media',t:'書類4　撮影と掲載の同意書を送る',h:'同意は任意です。選んで署名してください。'},
+ {k:'pay',t:'参加費を振り込む',h:'振込先は参加規約の第3条にあります。',on:1},
+ {k:'swp',t:'SWPの書類をそろえる',h:'必要なものは Juu から連絡があります。',swp:1},
+ {k:'passport',t:'パスポートの有効期限を確認する',h:'残りが短いときは早めに相談を。'},
+ {k:'flight',t:'航空券を予約して、到着便を知らせる',h:'ご自身で予約。便名と到着時間を国分へ。'},
+ {k:'stay',t:'滞在先を決める',h:'ご自身で予約。探し方は Juu に聞けます。'},
+ {k:'ins',t:'海外旅行保険に入る（全期間）',h:'会社名と証券番号を控えておく。'},
+ {k:'etravel',t:'eTravel を登録する',h:'フィリピン到着の72時間前から。etravel.gov.ph'},
+ {k:'pc',t:'パソコンと持ち物を準備する',h:'ノートパソコン（持っていれば）、充電器、羽織るもの。'},
+ {k:'grab',t:'Grab のアプリを入れる',h:'マニラでの移動に使います。下のガイドを見てね。'},
+ {k:'zoom',t:'Zoom を入れて、朝のチェックインに入れるか試す',h:'リンクは「今日」のタブに出ます。',onlyOn:1},
+ {k:'level',t:'「英語のいまの自分」に答える',h:'このページの下にあります。3分で終わります。',on:1}];
+const PHR=[
+ ['Good morning, everyone!','みなさん、おはようございます！'],['Today, I will ___.','今日は___をします。'],
+ ['Could you say that again?','もう一度言ってもらえますか？'],['What does ___ mean?','___ってどういう意味ですか？'],
+ ['Could you speak a little slower?','もう少しゆっくり話してもらえますか？'],['How do you spell that?','どう書きますか？'],
+ ['Do you mean ___?','___ということですか？'],['Could you show me how to do it?','やり方を見せてもらえますか？'],
+ ['I finished it. Could you check it?','終わりました。見てもらえますか？'],['Is there anything I can help with?','何か手伝えることはありますか？'],
+ ['Can I take a photo of this?','これ、写真に撮ってもいいですか？'],['Where is the ___?','___はどこですか？'],
+ ['May I join you for lunch?','お昼、一緒にいいですか？'],['What do you usually eat for lunch?','お昼はいつも何を食べますか？'],
+ ['That sounds great!','いいですね！'],['Thank you for your help.','手伝ってくれてありがとう。'],
+ ['Sorry, I’m a little late.','少し遅れてすみません。'],['I’ll be there in 10 minutes.','10分で着きます。'],
+ ['I don’t feel well.','体調がよくないです。'],['Could I take a short break?','少し休んでもいいですか？'],
+ ['What should I do next?','次は何をすればいいですか？'],['Let me think for a moment.','少し考えさせてください。'],
+ ['In Japan, we usually ___.','日本ではふつう___します。'],['I have an idea. How about ___?','アイデアがあります。___はどうですか？'],
+ ['I learned a lot today.','今日はたくさん学びました。'],['See you tomorrow!','また明日！'],
+ ['Have a nice weekend!','よい週末を！'],['How was your weekend?','週末はどうでしたか？'],
+ ['Can you recommend a good place to eat?','おすすめのお店はありますか？'],['I’m looking forward to it.','楽しみにしています。']];
+const LEVELQ=[['greet','英語であいさつ・自己紹介ができる'],['ask','分からないとき、聞き返せる'],['listen','ゆっくりなら会話が聞き取れる'],['opinion','自分の考えを英語で言える'],['meeting','ミーティングで発言できる']];
+const SOSK=['体調が悪い','けが','道に迷った','遅れる・休む','トラブル','その他'];
+const GUIDE=[
+ ['Grab（配車アプリ）','<ul><li>タクシーの代わりに Grab を使うのが安心です。</li><li>乗る前に、アプリの車のナンバーと運転手さんを確認。</li><li>現金かカード払い。少額のペソを持っておくと便利。</li></ul>'],
+ ['お金','<ul><li>通貨はペソ（PHP）。空港では少しだけ両替して、あとは街の両替所やATMで。</li><li>レシートとおつりはその場で確認。</li></ul>'],
+ ['スマホ・SIM','<ul><li>空港で現地SIMやeSIMが買えます（Globe、Smart など）。</li><li>オフィスにはWi-Fiがあります。</li></ul>'],
+ ['安全','<ul><li>夜の一人歩きは避ける。</li><li>道でスマホや財布を出しっぱなしにしない。</li><li>困ったら右下の SOS と、911。</li></ul>'],
+ ['体調・食べ物','<ul><li>水道水は飲まず、ボトルの水を。</li><li>外は暑く、室内は冷房が強め。羽織るものを1枚。</li><li>コンビニ（7-Eleven など）は街中にあります。</li></ul>'],
+ ['時差・暮らし','<ul><li>日本より1時間遅い（日本の10時＝マニラの9時）。</li><li>この アプリの時間はマニラ時間です。</li></ul>']];
+
+let db=null,user=null,assets=null,sample=null,tts=null,dl=null,me=null,isOwner=false;
+const S={apps:{},bank:{},members:{},missions:[],att:[],prep:{},reports:{},pres:{},level:{},survey:{},sos:[],code:null,set:{},names:{},ready:{}};
+const today=()=>dkey();
+/* staff see the participant screens unless they switch to the staff board */
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{}};
+const realStaff=()=>isOwner||['staff','owner'].includes(S.members[me]?.role);
+const staffMode=()=>realStaff()&&LS('gl-staff')==='1';
+const preview=()=>realStaff()&&!staffMode();
+const addDays=(k,n)=>{const d=new Date((dnum(k)+n)*864e5);return d.toISOString().slice(0,10)};
+const mem=id=>{const m=S.members[id];if(!m)return null;if(id!==me||!preview())return m;const st=m.start||LS('gl-start')||today();return{...m,role:'participant',start:st,end:m.end||addDays(st,25)}};
+const mine=()=>mem(me);
+const role=(id=me)=>mem(id)?.role;
+const isStaff=()=>staffMode();
+const isPart=(id=me)=>['participant','online'].includes(role(id));
+const nameOf=id=>S.members[id]?.nick||S.names[id]||'メンバー';
+const parts=()=>Object.entries(S.members).filter(([,m])=>['participant','online'].includes(m.role));
+const checkers=()=>Object.entries(S.members).filter(([,m])=>m.role!=='owner');
+const progLen=id=>role(id)==='online'?5:20;
+
+/* safe re-render: keeps typing and open <details> */
+function put(el,html){
+  if(typeof el==='string')el=$(el);if(!el)return;
+  const a=document.activeElement;if(a&&el.contains(a)&&a.matches('input,textarea,select'))return;
+  if(el.dataset.dirty||el.querySelector('[data-form][data-dirty]'))return;
+  const open=[...el.querySelectorAll('details[open][data-k]')].map(d=>d.dataset.k);
+  el.innerHTML=html;
+  open.forEach(k=>el.querySelector(`details[data-k="${CSS.escape(k)}"]`)?.setAttribute('open',''));
+}
+document.addEventListener('input',e=>{const f=e.target.closest('[data-form]');if(f)f.dataset.dirty=1});
+
+/* ---------- routing ---------- */
+const IC={today:'M4 11h16M8 3v4M16 3v4M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z',prep:'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',log:'M5 4h14v16H5zM9 8h6M9 12h6M9 16h4',pres:'M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 3 2 4-4',info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-5M12 8h.01',admin:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'};
+const LBL={today:'今日',prep:'準備',log:'記録',pres:'発表',info:'情報',admin:'管理'};
+function tabs(){if(isStaff())return['today','log','info','admin'];if(isPart())return['today','prep','log','pres','info'];return['today','log','info']}
+function drawTabs(){const cur=view();$('tabs').innerHTML=tabs().map(k=>`<a href="#${k}" class="${k===cur?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]}"/></svg>${LBL[k]}</a>`).join('');$('sosBtn').style.display=me&&!isStaff()&&mine()?'':'none'}
+function view(){const h=location.hash.slice(1);return tabs().includes(h)||(h==='docs'&&isPart())?h:'today'}
+function route(){const v=view();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-form]').forEach(f=>delete f.dataset.dirty);drawTabs();render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function progDay(id,k=today()){
+  const m=mem(id);if(!m?.start)return null;
+  const s=dnum(m.start),t=dnum(k);
+  if(t<s)return{before:s-t};
+  if(m.end&&t>dnum(m.end))return{after:1};
+  let n=0;for(let x=s;x<=t;x++){const wd=new Date(x*864e5).getUTCDay();if(wd&&wd<6)n++}
+  return{day:n,week:Math.min(4,Math.ceil(n/5)||1)};
+}
+
+/* ---------- render ---------- */
+function render(){
+  if(!me)return;
+  $('meBox').textContent=mine()?`${nameOf(me)}${isStaff()?'（Staff）':''}`:'';
+  rMode();rSosBar();
+  const v=view();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  ({docs:rDocs,today:rToday,prep:rPrep,log:rLog,pres:rPres,info:rInfo,admin:rAdmin})[v]?.();
+}
+const myAtt=(k=today(),id=me)=>S.att.find(a=>a.uid===id&&a.date===k);
+const late=a=>a?.in&&S.set.start&&hm(a.in.at)>S.set.start;
+
+function rMode(){
+  if(!realStaff()){put('modeBar','');return}
+  put('modeBar',preview()?`<div class="modebar"><div class="wrap"><span>利用者の画面で表示中</span><label for="pvStart" style="margin:0;font-weight:400">開始日</label><input type="date" id="pvStart" value="${esc(mine()?.start||'')}"><button class="sm" id="toStaff">スタッフ画面へ</button></div></div>`:`<div class="modebar staff"><div class="wrap"><span>スタッフ画面</span><button class="sm" id="toUser">利用者の画面にもどる</button></div></div>`);
+}
+function rSosBar(){
+  const open=S.sos.filter(s=>!s.resolved);
+  put('sosBar',isStaff()&&open.length?`<div class="sosbar"><div class="wrap">SOS：${open.map(s=>`${esc(nameOf(s.uid))}「${esc(s.kind)}」${esc(ago(s.at))}`).join('、')}<a href="#admin" style="color:#fff;margin-left:auto">開く</a></div></div>`:'');
+}
+
+function rToday(){
+  const k=today(),m=mine()||{},h=+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(new Date());
+  $('tDate').textContent=jdate(k)+'　マニラ時間';
+  $('tHello').textContent=`${h<11?'おはようございます':h<17?'こんにちは':'おつかれさまです'}、${nameOf(me)}さん`;
+  const p=progDay(me,k),L=progLen(me);
+  $('tSub').innerHTML=!isPart()||!p?'':p.before?`<span class="pill">出発まであと ${p.before} 日</span>「準備」のタブで、やることを確認しましょう。`:p.after?'<span class="pill">修了</span>おつかれさまでした！':`<span class="pill">Day ${Math.min(p.day,L)} / ${L}</span>${role()==='online'?'オンライン・オフィス留学':`${p.week}週目「${WEEKS[p.week-1]}」`}`;
+  const a=myAtt(),online=role()==='online';
+  let ck;
+  if(!a?.in)ck=`<div class="row"><div style="flex:1 1 160px"><div class="lx" style="font-weight:700">${online?'朝のZoomに入ったら':'オフィスに着いたら'}</div><small>${online?'ひとことでチェックイン':S.set.lat?'位置情報＋自撮りでチェックイン':'自撮り＋今日のコードでチェックイン'}</small></div><button class="pri big" data-ck="in">チェックイン</button></div>${online&&S.set.zoom?.startsWith('https://')?`<p style="margin:10px 0 0"><a href="${esc(S.set.zoom)}">朝のZoomを開く</a></p>`:''}`;
+  else if(!a.out)ck=`<div class="row">${a.in.photo?`<img src="${img(a.in.photo)}" alt="チェックインの写真">`:''}<div style="flex:1"><small>チェックイン</small><div class="t">${hm(a.in.at)}</div>${online?'':ckBadge(a.in,'ja')}${late(a)?'<span class="badge warn">遅れ</span>':''}</div><button class="dark big" data-ck="out">チェックアウト</button></div>`;
+  else ck=`<div class="row">${a.in.photo?`<img src="${img(a.in.photo)}" alt="">`:''}<div><small>IN</small><div class="t">${hm(a.in.at)}</div></div><div style="font-size:22px">→</div>${a.out.photo?`<img src="${img(a.out.photo)}" alt="">`:''}<div><small>OUT</small><div class="t">${hm(a.out.at)}</div></div></div><p style="margin:10px 0 0">今日もおつかれさまでした！</p>`;
+    put('ckBox',ck);
+  const ph=PHR[Math.floor(dnum(k))%PHR.length];
+  put('tPhrase',`<div><span>今日の英語</span><b>${esc(ph[0])}</b><span>${esc(ph[1])}</span></div>${tts?`<button data-say="${esc(ph[0])}" aria-label="読み上げ">▶</button>`:''}`);
+  // lunch
+  if(isPart()&&role()!=='online'&&a?.in){
+    const cand=[...new Set([...(S.set.lunch||'').split(',').map(s=>s.trim()).filter(Boolean),...checkers().filter(([id])=>id!==me&&!isPart(id)).map(([id])=>nameOf(id))])];
+    const sel=a.lunch||[];
+    put('tLunch',`<h2>今日のランチ、だれと？</h2><div class="chips">${[...new Set([...cand,...sel])].map(n=>`<button class="${sel.includes(n)?'on':''}" data-lunch="${esc(n)}">${esc(n)}</button>`).join('')}</div><div style="display:flex;gap:6px;margin-top:8px" data-form><input id="lunchAdd" placeholder="ほかの名前を追加"><button class="sm" id="lunchAddB">追加</button></div>`);
+  }else put('tLunch','');
+  const ms=missionsFor(k,me);
+  put('tMissions',ms.length?ms.map(mCard).join(''):`<div class="empty">${S.ready.missions?'今日のミッションはまだありません。':'読み込み中…'}</div>`);
+}
+function missionsFor(k,uid){
+  const r=role(uid),grp=['participant','online'].includes(r)?'participants':r==='team'?'team':'staff';
+  return S.missions.filter(x=>(x.date===k||x.date==='daily')&&(x.for==='all'||x.for===uid||x.for===grp)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+}
+function mCard(x,ro){
+  const on=!!x.doneBy?.[me];
+  return `<div class="card ms ${on&&!ro?'done':''}"><div class="tm">${esc(x.time||'—')}${x.end?`<small>〜${esc(x.end)}</small>`:''}</div><div><h3>${esc(x.title)}</h3>${x.detail?`<p>${esc(x.detail).replace(/\n/g,'<br>')}</p>`:''}${x.lead?`<span class="lead"><i>${esc(x.lead[0]||'?')}</i>担当：${esc(x.lead)}</span>`:''}${x.date==='daily'?'<span class="badge">毎日</span>':''}</div>${ro?'<span></span>':`<button class="tick ${on?'on':''}" data-done="${esc(x.id)}" aria-label="できた">✓</button>`}</div>`;
+}
+
+/* ---------- prep ---------- */
+const prepItems=id=>{const m=mem(id)||{};return m.role==='online'?PREP.filter(i=>i.on||i.onlyOn):PREP.filter(i=>!i.onlyOn&&(!i.swp||m.swp))};
+function rPrep(){
+  const m=mine()||{},p=S.prep[me]||{},items=prepItems(me);
+  const n=items.filter(i=>p.done?.[i.k]).length,pr=progDay(me),ar=m.arrival||{};
+  put('pArr',m.role==='online'?'':`<div class="arr">${ar.driverPhoto?`<img src="${img(ar.driverPhoto)}" alt="お迎えの人">`:'<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#02a0fc"/><path d="M14 46h44l-4-12a4 4 0 0 0-4-3H22a4 4 0 0 0-4 3zM20 46v5M52 46v5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 22l6-8 6 8" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}<div><div class="note">到着の日・空港のお迎え</div>${ar.date?`<div class="big">${esc(jdate(ar.date))} ${esc(ar.time||'')}</div><div>${ar.flight?'便：'+esc(ar.flight)+'　':''}${ar.place?'場所：'+esc(ar.place):''}</div>${ar.driver?`<div>お迎え：<b>${esc(ar.driver)}</b></div>`:''}${ar.note?`<div class="note">${esc(ar.note)}</div>`:''}`:'<div>到着便を国分に知らせると、ここにお迎えの案内が出ます。</div>'}</div></div>`);
+  if(m.role!=='online'||1)put('pDocs',`<div class="card" style="border:2px solid var(--blue)"><h3>参加書類を提出する</h3><p class="note" style="margin:4px 0 10px">${S.set.due?`提出期限：${jdate(S.set.due)}`:'記入と署名がこのアプリでできます。PDFや写真での提出もOK。'}</p><div class="docs">${DOCS.map(([k,n,t],i)=>{const [st,c]=docState(me,k);return `<a href="#docs" data-dgo="${i}"><b>${n}</b><span>${t}</span><span class="badge ${c}">${st}</span></a>`}).join('')}</div></div>`);
+  put('pTop',`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div class="lx" style="font-size:40px;font-weight:700;color:var(--blue2)">${n}<span style="font-size:20px;color:var(--mute)"> / ${items.length}</span></div><div>${pr?.before?`開始まで <b class="lx" style="font-size:22px">${pr.before}</b> 日`:m.start?'':'<span class="note">開始日はスタッフが登録します</span>'}</div></div><div class="bar" style="margin-top:8px"><b style="width:${items.length?n/items.length*100:0}%"></b></div>${m.start?`<p class="note" style="margin:8px 0 0">期間：${jdate(m.start)} 〜 ${jdate(m.end)}</p>`:''}`);
+  put('pList',items.map(i=>{const d=p.done?.[i.k],ok=p.ok?.[i.k];return `<div class="chk"><button class="tick ${d?'on':''}" data-prep="${i.k}" aria-label="完了">✓</button><div><b>${i.t}</b>${ok?'<span class="badge ok">スタッフ確認済み</span>':''}<p>${i.h}</p></div></div>`}).join(''));
+  // day1 = first date with participant missions on/after start
+  const st=m.start||'';const ds=[...new Set(S.missions.filter(x=>x.date!=='daily'&&x.date>=st&&(x.for==='participants'||x.for===me||x.for==='all')).map(x=>x.date))].sort();
+  const d1=ds[0];
+  put('pDay1',d1?`<p class="note" style="margin:0">${jdate(d1)}</p>`+S.missions.filter(x=>x.date===d1&&(x.for==='participants'||x.for===me||x.for==='all')).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).map(x=>mCard(x,1)).join(''):'<div class="empty">初日の流れは、スタッフが入れると表示されます。</div>');
+  rLevelForm('pLevel','before');
+  put('pGuide',GUIDE.map(g=>`<details data-k="${esc(g[0])}"><summary>${g[0]}</summary>${g[1]}</details>`).join('')+'<p class="note">宿・航空券の予約や手配は行っていません。探し方の相談はできます。</p>');
+}
+function rLevelForm(el,phase){
+  const L=S.level[me]||{},v=L[phase];
+  if(v&&!$(el).dataset.edit){put(el,`<div class="card">${levelView(me)}<button class="ghost sm" data-lvedit="${el}" style="margin-top:10px">答えなおす</button></div>`);return}
+  put(el,`<form class="card" data-form data-level="${phase}"><p class="note" style="margin-top:0">${phase==='before'?'出発前の自分を 1〜5 でつけてください。最後の週にもう一度答えて、変化を見ます。':'4週間たった今の自分を 1〜5 で。'}</p>${LEVELQ.map(([k,q])=>`<label>${q}</label><div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${phase}-${k}" value="${n}" ${v?.[k]==n?'checked':''}><span>${n}</span></label>`).join('')}</div>`).join('')}<label for="${phase}-intro">英語で自己紹介を3文</label><textarea id="${phase}-intro" name="intro">${esc(v?.intro||'')}</textarea><button class="pri" style="margin-top:12px">保存</button></form>`);
+}
+function levelView(id){
+  const L=S.level[id]||{};if(!L.before&&!L.after)return'<div class="empty">まだ回答がありません。</div>';
+  return `<div class="lv">${LEVELQ.map(([k,q])=>`<div>${q}</div><div class="b2"><div><b style="width:${(L.before?.[k]||0)*20}%"></b></div><div><b style="width:${(L.after?.[k]||0)*20}%"></b></div></div>`).join('')}</div><p class="note" style="margin:8px 0 0">上：出発前　下：最後の週（自己評価）</p>${L.before?.intro?`<div class="ref"><b>Before</b>\n${esc(L.before.intro)}</div>`:''}${L.after?.intro?`<div class="ref"><b>After</b>\n${esc(L.after.intro)}</div>`:''}`;
+}
+
+/* ---------- log ---------- */
+function weeksOf(id){const list=S.att.filter(a=>a.uid===id&&a.in),m=mem(id);const by={};list.forEach(a=>{let w=1;if(m?.start){const d=dnum(a.date)-dnum(m.start);w=Math.max(1,Math.floor(d/7)+1)}(by[w]=by[w]||[]).push(a)});return by}
+function draftReport(id,w,list){
+  list=list.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const L=f=>list.map(a=>a.out?.[f]).filter(Boolean);
+  return `Weekly Report — Week ${w}\nName: ${S.members[id]?.nick||''}\n\n1. What I did this week\n${L('l2').map(s=>'- '+s).join('\n')||'- '}\n\n2. What I learned\n${L('l1').map(s=>'- '+s).join('\n')||'- '}\n\n3. What I want to try next week\n- ${L('l3').slice(-1)[0]||''}\n\n4. One question I have\n- `;
+}
+function rLog(){
+  const list=S.att.filter(a=>a.uid===me).sort((a,b)=>b.date.localeCompare(a.date));
+  const days=list.filter(a=>a.in).length,lates=list.filter(late).length;
+  put('lTop',`<div class="grid2" style="gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))"><div><div class="note">来た日</div><div class="lx" style="font-size:36px;font-weight:700;color:var(--blue2)">${days}</div></div><div><div class="note">遅れた日</div><div class="lx" style="font-size:36px;font-weight:700">${lates}</div></div><div><div class="note">ふりかえり</div><div class="lx" style="font-size:36px;font-weight:700">${list.filter(a=>a.out?.l1).length}</div></div></div>`);
+  const ppl=[...new Set(list.flatMap(a=>a.lunch||[]))];
+  const B=[[1,'はじめての\nランチ'],[3,'3人と\nランチ'],[5,'5人と\nランチ'],[10,'10人と\nランチ'],[15,'オフィスの\n人気者']];
+  put('lLunch',`<div class="badges">${B.map(([n,l])=>`<div class="bdg ${ppl.length>=n?'on':''}"><i>${n}</i>${l.replace('\n','<br>')}</div>`).join('')}</div><p class="note" style="margin:10px 0 0">${ppl.length?'一緒に食べた人：'+ppl.map(esc).join('、'):'チェックインすると「今日」のタブでランチの相手を記録できます。'}</p>`);
+  const part=isPart();$('lRepH').style.display=part?'':'none';
+  if(part){
+    const by=weeksOf(me),ws=Object.keys(by).map(Number).sort((a,b)=>b-a);
+    put('lRep',ws.length?ws.map(w=>{const r=S.reports[`${me}_w${w}`];return `<form class="card" data-form data-rep="${w}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><h3>Week ${w}</h3>${r?.submitted?'<span class="badge ok">提出済み</span>':'<span class="badge">下書き</span>'}</div><p class="note">その週のふりかえりから下書きを作りました。直して提出してください。</p><textarea rows="12" name="text">${esc(r?.text||draftReport(me,w,by[w]))}</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${sample?`<button type="button" class="ghost" data-polish>Claudeで英語を整える</button>`:''}<button class="ghost" name="save" value="0">保存</button><button class="pri" name="save" value="1">提出</button></div>${r?.fb?`<div class="ref fb"><b>${esc(nameOf(r.fbBy))}より：</b>${esc(r.fb)}</div>`:''}</form>`}).join(''):'<div class="empty">チェックアウトでふりかえりを書くと、週報の下書きが自動でできます。</div>');
+  }
+  put('lList',list.length?list.map(a=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${jdate(a.date)}</b><span class="note">IN ${hm(a.in?.at)||'—'}　OUT ${hm(a.out?.at)||'—'}</span></div>${a.in?.note?`<div class="ref">☀ ${esc(a.in.note)}</div>`:''}${a.out&&(a.out.l1||a.out.l2||a.out.l3)?`<div class="ref">${[a.out.l1,a.out.l2,a.out.l3].filter(Boolean).map(esc).join('\n')}</div>`:''}${a.lunch?.length?`<div class="note" style="margin-top:6px">ランチ：${a.lunch.map(esc).join('、')}</div>`:''}${a.fb?`<div class="ref fb"><b>${esc(nameOf(a.fbBy))}より：</b>${esc(a.fb)}</div>`:''}</div>`).join(''):'<div class="empty">まだ記録はありません。チェックインすると、ここにたまっていきます。</div>');
+}
+
+/* ---------- presentation ---------- */
+const PRF=[['learned','4週間で学んだこと','What I learned'],['ideas','改善のアイデア','My ideas for improvement'],['memory','いちばんの思い出','My best moment'],['next','これからやりたいこと','What’s next']];
+function rPres(){
+  const p=S.pres[me]||{},refl=S.att.filter(a=>a.uid===me&&a.out?.l1).map(a=>a.out.l1);
+  put('prForm',`<form data-form data-pres>${p.done?'<span class="badge ok">完成</span>':''}${PRF.map(([k,j,e])=>`<label for="pr-${k}">${j}（${e}）</label><textarea id="pr-${k}" name="${k}" rows="3">${esc(p[k]||'')}</textarea>`).join('')}
+  ${refl.length?`<details data-k="refl" style="margin-top:10px"><summary>ふりかえりから選ぶ（タップで「学んだこと」に追加）</summary><div class="chips">${refl.map(r=>`<button type="button" class="ghost" data-addl="${esc(r)}">${esc(r)}</button>`).join('')}</div></details>`:''}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${sample?'<button type="button" class="ghost" data-polishp>Claudeで英語を整える</button>':''}<button class="ghost" name="save" value="0">保存</button><button class="pri" name="save" value="1">完成にする</button></div>${p.fb?`<div class="ref fb"><b>${esc(nameOf(p.fbBy))}より：</b>${esc(p.fb)}</div>`:''}</form>`);
+  const sl=[[`My 4 Weeks in Manila`,`${nameOf(me)}\nOffice Study Program`],...PRF.map(([k,,e])=>[e,p[k]||'…']),['Thank you!','Salamat po!']];
+  put('prSlides',sl.map(([h,t])=>`<div class="slide"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join(''));
+  const pd=progDay(me);
+  if(S.level[me]?.after||$('prLevel').dataset.edit||(pd&&(pd.week>=4||pd.after||role()==='online')))rLevelForm('prLevel','after');
+  else put('prLevel',`<div class="card"><p style="margin:0">最後の週に、出発前と同じ質問にもう一度答えます。</p>${S.level[me]?.before?levelView(me):''}<button class="ghost sm" data-lvopen style="margin-top:10px">今すぐ答える</button></div>`);
+  const m=mine()||{},days=S.att.filter(a=>a.uid===me&&a.in).length;
+  put('prCert',m.cert?`<p style="margin-top:0">修了おめでとうございます！</p><div id="certImg"></div><button class="pri" data-cert style="margin-top:10px">修了証を保存する</button>`:`<p style="margin:0">最終発表が終わると、スタッフが修了証を出します。</p><p class="note">いまの記録：来た日 ${days} 日・最終発表 ${p.done?'完成':'作成中'}</p>`);
+  if(m.cert)drawCert(me).catch(()=>null).then(c=>{if(!c)return;const e=$('certImg');if(e&&!e.firstChild){const i=new Image();i.src=c.toDataURL('image/png');i.alt='修了証';e.append(i)}});
+  const s=S.survey[me];
+  put('prSurvey',s?.sent?`<p style="margin:0">アンケートありがとうございました！</p><button class="ghost sm" data-svedit style="margin-top:8px">答えなおす</button>`:`<form data-form data-survey>
+   <label>満足度</label><div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="sat" value="${n}" ${s?.sat==n?'checked':''}><span>${n}</span></label>`).join('')}</div>
+   <label>友だちにすすめたい？</label><div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="rec" value="${n}" ${s?.rec==n?'checked':''}><span>${n}</span></label>`).join('')}</div>
+   <label for="sv-good">よかったこと</label><textarea id="sv-good" name="good">${esc(s?.good||'')}</textarea>
+   <label for="sv-better">もっとこうしてほしいこと</label><textarea id="sv-better" name="better">${esc(s?.better||'')}</textarea>
+   <label for="sv-voice">これから参加する人へ、ひとこと</label><textarea id="sv-voice" name="voice">${esc(s?.voice||'')}</textarea>
+   <label for="sv-pub">「ひとこと」を案内に使ってもいい？</label><select id="sv-pub" name="pub">${[['no','使わないでほしい'],['anon','名前なしならOK'],['first','下の名前ならOK'],['nick','ニックネームならOK'],['full','本名でOK']].map(([v,l])=>`<option value="${v}" ${s?.pub===v?'selected':''}>${l}</option>`).join('')}</select>
+   <p class="note">撮影と掲載の同意書で選んだ範囲を超えて使うことはありません。あとから取り消せます。</p>
+   <button class="pri" style="margin-top:8px">送る</button></form>`);
+}
+async function drawCert(id){
+  await document.fonts.ready;
+  const c=document.createElement('canvas');c.width=1600;c.height=1130;const g=c.getContext('2d'),m=mem(id)||{};
+  g.fillStyle='#fff';g.fillRect(0,0,1600,1130);g.fillStyle='#02a0fc';g.fillRect(0,0,1600,26);g.fillRect(0,1104,1600,26);
+  g.strokeStyle='#0e1a5c';g.lineWidth=3;g.strokeRect(60,70,1480,990);
+  const mk=new Image();mk.src=MARK;await new Promise(r=>{mk.onload=r;mk.onerror=r});try{g.drawImage(mk,740,120,120,124)}catch{}
+  g.textAlign='center';g.fillStyle='#0e1a5c';
+  g.font='600 30px Lexend';g.fillText('GATEWAY LAB',800,290);
+  g.font='700 76px Lexend';g.fillText('Certificate of Completion',800,400);
+  g.font='500 34px "Zen Kaku Gothic New"';g.fillStyle='#5b6890';g.fillText('修了証',800,455);
+  g.fillStyle='#0e1a5c';g.font='700 84px "Zen Kaku Gothic New", Lexend';g.fillText(m.nick||nameOf(id),800,590);
+  g.fillRect(500,615,600,3);
+  g.font='400 32px Lexend';
+  g.fillText(`has completed the ${m.role==='online'?'1-week Online':'4-week'} Office Study Program in Manila`,800,690);
+  g.font='500 30px "Zen Kaku Gothic New"';g.fillText(m.role==='online'?'オンライン・オフィス留学を修了したことを証します':'マニラ・オフィス留学を修了したことを証します',800,740);
+  g.font='400 28px Lexend';g.fillStyle='#5b6890';g.fillText(`${edate(m.start)} – ${edate(m.end)}`,800,810);
+  g.fillStyle='#0e1a5c';g.font='600 28px Lexend';g.fillText('M.S.LAB INC.  ·  Pasig City, Philippines',800,960);
+  g.font='400 24px Lexend';g.fillStyle='#5b6890';g.fillText(`Issued ${edate(m.certDate||today())}`,800,1005);
+  return c;
+}
+
+/* ---------- info ---------- */
+const contacts=()=>(S.set.contacts||'').split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(r=>r[0]);
+function telHTML(){const c=contacts();return c.length?c.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1]||'')}　${esc(r[2]||'')}</span></div>`).join(''):'<div><b>国分（オーナー）／ Juu（Program Coordinator）</b><span>電話番号はスタッフが「管理 → 設定」で入れると表示されます</span></div>'}
+function rInfo(){
+  $('iAcct').textContent='ログイン中：'+GL.email;
+  put('iContacts',telHTML());
+  $('iHours').textContent=S.set.start?`時間：${S.set.start}〜${S.set.end||''}（お昼 12:00〜13:00）`:'時間は開始前にご案内します。';
+  put('iPhr',PHR.map(p=>`<div style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>${tts?`<button class="sm ghost" data-say="${esc(p[0])}" aria-label="読み上げ">▶</button>`:''}</div>`).join(''));
+}
+
+/* ---------- admin ---------- */
+const RL={participant:'Office study / オフィス留学',online:'Online / オンライン',team:'Team member / 社員',staff:'Staff / スタッフ',owner:'Owner / オーナー'};
+function rAdmin(){
+  if(!isStaff())return;
+  const k=today(),c=S.code;
+  put('aSos',S.sos.filter(s=>!s.resolved).map(s=>`<div class="card" style="border:2px solid var(--coral);margin-bottom:14px"><b style="color:var(--coral)">SOS · ${esc(nameOf(s.uid))} · ${esc(s.kind)}</b><span class="note"> ${esc(ago(s.at))}（${hm(s.at)}）</span>${s.msg?`<div class="ref">${esc(s.msg)}</div>`:''}<button class="dark sm" data-sosok="${esc(s.id)}" style="margin-top:8px">Handled / 対応した</button></div>`).join(''));
+  $('aCode').textContent=c?.date===k?c.code:'----';
+  $('aCodeBtn').textContent=c?.date===k?'New code / 作り直す':"Make today's code / 今日のコードを作る";
+  const ck=checkers();
+  put('aAtt',ck.length?ck.map(([id,m])=>{const a=myAtt(k,id),p=progDay(id,k);
+    return `<div class="att"><div class="who">${esc(nameOf(id))}<small>${esc(RL[m.role]||'')}${p?.day?` · Day ${p.day}`:p?.before?` · あと${p.before}日`:''}${a?.in?.note?' · '+esc(a.in.note):''}</small>${a?.in&&m.role!=='online'?ckBadge(a.in,'en'):''}${late(a)?'<span class="badge warn">late</span>':''}${a?.lunch?.length?`<span class="badge">lunch ${a.lunch.length}</span>`:''}</div>
+    <div style="text-align:center">${a?.in?`${a.in.photo?`<img src="${img(a.in.photo)}" data-zoom="${esc(a.in.photo)}" alt="in">`:''}<div class="note">IN ${hm(a.in.at)}</div>`:'<span class="note">—</span>'}</div>
+    <div style="text-align:center">${a?.out?`${a.out.photo?`<img src="${img(a.out.photo)}" data-zoom="${esc(a.out.photo)}" alt="out">`:''}<div class="note">OUT ${hm(a.out.at)}</div>`:''}</div></div>`}).join(''):'<div class="empty">No one has joined yet. / まだ誰も登録していません。</div>');
+  const vd=$('mView').value||k;
+  const ms=S.missions.filter(x=>x.date===vd||x.date==='daily').sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+  put('mList',ms.length?ms.map(x=>{const dn=Object.entries(x.doneBy||{}).filter(([,v])=>v).map(([u])=>nameOf(u));return `<div class="mrow"><div><b>${esc(x.time||'')} ${esc(x.title)}</b>${x.date==='daily'?'<span class="badge">daily</span>':''}<div class="note">${x.lead?'担当 '+esc(x.lead)+' · ':''}for ${esc(forLabel(x.for))}${dn.length?' · ✓ '+dn.map(esc).join(', '):''}</div></div><div style="display:flex;gap:6px"><button class="ghost sm" data-medit="${esc(x.id)}">Edit</button><button class="ghost sm" data-mdel="${esc(x.id)}" aria-label="Delete">✕</button></div></div>`}).join(''):'<div class="empty">No missions on this day. / この日のミッションはありません。</div>');
+  const fo=$('mFor');if(document.activeElement!==fo){const cur=fo.value;
+  fo.innerHTML=[['all','Everyone / 全員'],['participants','Participants / 参加者全員'],['team','Team members / 社員'],['staff','Staff / スタッフ'],...ck.map(([id])=>[id,nameOf(id)])].map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');if(cur)fo.value=cur}
+  $('leadList').innerHTML=[...new Set(['Juu','Clares','国分',...S.missions.map(x=>x.lead).filter(Boolean)])].map(l=>`<option value="${esc(l)}">`).join('');
+  put('aPeople',Object.entries(S.members).map(([id,m])=>personCard(id,m)).join('')||'<div class="empty">No members yet.</div>');
+  if(!$('sForm').dataset.dirty){$('sStart').value=S.set.start||'';$('sEnd').value=S.set.end||'';$('sContacts').value=S.set.contacts||'';$('sZoom').value=S.set.zoom||'';$('sDue').value=S.set.due||'';$('sLat').value=S.set.lat??'';$('sLng').value=S.set.lng??'';$('sRad').value=S.set.radius??'';$('sLunch').value=S.set.lunch||''}
+}
+function personCard(id,m){
+  const roleUI=isOwner&&id!==me?`<select data-role="${esc(id)}" style="width:auto;min-height:36px;padding:4px 8px" aria-label="role">${Object.entries(RL).map(([r,l])=>`<option ${m.role===r?'selected':''} value="${r}">${l}</option>`).join('')}</select>`:`<span class="badge">${esc(RL[m.role]||m.role)}</span>`;
+  let h=`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><h3>${esc(nameOf(id))}</h3>${roleUI}</div>`;
+  const days=S.att.filter(a=>a.uid===id&&a.in).length;
+  if(['participant','online'].includes(m.role)){
+    const pp=S.prep[id]||{},it=prepItems(id),n=it.filter(i=>pp.done?.[i.k]).length,ar=m.arrival||{},pr=S.pres[id];
+    h+=`<div class="grid2" style="gap:6px;margin-top:6px"><div><label>Start / 開始</label><input type="date" data-start="${esc(id)}" value="${esc(m.start||'')}"></div><div><label>End / 終了</label><input type="date" data-end="${esc(id)}" value="${esc(m.end||'')}"></div></div>
+    <label>Fee (JPY) / 参加費</label><input type="number" data-fee="${esc(id)}" value="${esc(m.fee||'')}" placeholder="33000">
+    <label style="font-weight:400"><input type="checkbox" data-swp="${esc(id)}" ${m.swp?'checked':''}> SWP needed / SWPあり</label>
+    <div class="note" style="margin-top:6px">Prep / 準備 ${n}/${it.length} · Days / 来た日 ${days}</div><div class="bar"><b style="width:${it.length?n/it.length*100:0}%"></b></div>
+    <details data-k="ck-${esc(id)}" style="margin-top:8px"><summary>Checklist / チェック</summary>${it.map(i=>`<div class="mrow"><div>${pp.done?.[i.k]?'✅':'⬜'} ${i.t}</div><button class="ghost sm" data-okid="${esc(id)}" data-okk="${i.k}">${pp.ok?.[i.k]?'✓ OK':'Confirm'}</button></div>`).join('')}</details>
+    ${m.role==='participant'?`<details data-k="ar-${esc(id)}"><summary>Arrival & pickup / 到着とお迎え</summary><form data-form data-arr="${esc(id)}"><div class="grid2" style="gap:6px"><div><label>Date</label><input type="date" name="date" value="${esc(ar.date||'')}"></div><div><label>Time / 時間</label><input type="time" name="time" value="${esc(ar.time||'')}"></div></div><label>Flight / 便</label><input name="flight" value="${esc(ar.flight||'')}"><label>Meeting place / 待ち合わせ場所</label><input name="place" value="${esc(ar.place||'')}"><label>Driver / お迎えの人</label><input name="driver" value="${esc(ar.driver||'')}"><label>Note / メモ</label><input name="note" value="${esc(ar.note||'')}"><label>Driver photo / 写真</label><input type="file" name="photo" accept="image/*"><button class="pri sm" style="margin-top:8px">Save / 保存</button></form></details>`:''}
+    <details data-k="rf-${esc(id)}"><summary>Reflections / ふりかえり</summary>${S.att.filter(a=>a.uid===id).sort((a,b)=>b.date.localeCompare(a.date)).map(a=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${jdate(a.date)}</b> <span class="note">IN ${hm(a.in?.at)||'—'} OUT ${hm(a.out?.at)||'—'}</span>${a.out?`<div class="ref">${[a.out.l1,a.out.l2,a.out.l3].filter(Boolean).map(esc).join('\n')||'—'}</div>`:''}<div style="display:flex;gap:6px;margin-top:6px" data-form><input placeholder="Comment / ひとこと" data-fbin="att/${esc(a.id)}" value="${esc(a.fb||'')}"><button class="sm" data-fb="att/${esc(a.id)}">Send</button></div></div>`).join('')||'<div class="empty">—</div>'}</details>
+    <details data-k="wr-${esc(id)}"><summary>Weekly reports / 週報</summary>${Object.entries(S.reports).filter(([,r])=>r.uid===id).sort((a,b)=>a[1].week-b[1].week).map(([rid,r])=>`<div style="padding:8px 0"><b>Week ${r.week}</b> ${r.submitted?'<span class="badge ok">submitted</span>':'<span class="badge">draft</span>'}<div class="ref">${esc(r.text)}</div><div style="display:flex;gap:6px;margin-top:6px" data-form><input placeholder="Comment" data-fbin="reports/${esc(rid)}" value="${esc(r.fb||'')}"><button class="sm" data-fb="reports/${esc(rid)}">Send</button></div></div>`).join('')||'<div class="empty">—</div>'}</details>
+    <details data-k="pr-${esc(id)}"><summary>Final presentation / 最終発表 ${pr?.done?'✅':''}</summary>${pr?PRF.map(([k,j])=>`<div class="ref"><b>${j}</b>\n${esc(pr[k]||'—')}</div>`).join('')+`<div style="display:flex;gap:6px;margin-top:6px" data-form><input placeholder="Comment" data-fbin="pres/${esc(id)}" value="${esc(pr.fb||'')}"><button class="sm" data-fb="pres/${esc(id)}">Send</button></div>`:'<div class="empty">—</div>'}</details>
+    <details data-k="lv-${esc(id)}"><summary>English level / 英語の変化</summary>${levelView(id)}</details>
+    <details data-k="ap-${esc(id)}"><summary>Documents / 参加書類 ${DOCS.every(([k])=>S.apps[id]?.[k]?.at)?'✅':''}</summary>${appsAdmin(id)}</details>
+    <details data-k="sv-${esc(id)}"><summary>Survey / アンケート ${S.survey[id]?.sent?'✅':''}</summary>${S.survey[id]?.sent?(s=>`<div class="note">満足度 ${esc(s.sat)} / すすめたい ${esc(s.rec)} · 公開: ${esc(s.pub)}</div><div class="ref"><b>よかったこと</b>\n${esc(s.good)}</div><div class="ref"><b>改善</b>\n${esc(s.better)}</div><div class="ref"><b>ひとこと</b>\n${esc(s.voice)}</div>`)(S.survey[id]):'<div class="empty">—</div>'}</details>
+    <label style="font-weight:400;margin-top:10px"><input type="checkbox" data-cert="${esc(id)}" ${m.cert?'checked':''}> Issue certificate / 修了証を出す</label>`;
+  }else h+=`<div class="note" style="margin-top:6px">Days / 来た日 ${days}</div>`;
+  return h+'</div>';
+}
+const forLabel=f=>({all:'everyone',participants:'participants',staff:'staff',team:'team'})[f]||nameOf(f);
+
+/* ---------- Claude helpers ---------- */
+async function polish(text,kind){
+  const r=await sample(`You help a Japanese beginner English learner on a 4-week office study program in Manila. Rewrite the ${kind} below in simple, natural English (CEFR A2–B1). Keep every fact and the same structure and headings. Do not add new facts. Reply with the rewritten text only.\n\n---\n${text}`,{modelTier:'default'});
+  return (r?.text||'').trim();
+}
+
+/* ---------- participant documents (書類1〜4) ---------- */
+const FORM=[
+ ['本人について',[['kanji','氏名（漢字）',1],['kana','氏名（ふりがな）',1],['roman','氏名（ローマ字・パスポートと同じ）',1],['birth','生年月日',1,'date'],['age','年齢（開始日時点・18歳以上）',1,'number'],['nat','国籍',1],['zip','郵便番号'],['addr','現住所',1],['tel','電話番号',1,'tel'],['mail','メールアドレス',1,'email'],['line','LINEなど普段使う連絡手段'],['job','現在の職業・学校名']]],
+ ['渡航について',[['pp','パスポートの有効期限',0,'date'],['arr','フィリピン到着日・便名'],['dep','フィリピン出発日・便名'],['stay','滞在先（住所または施設名）'],['ins','海外旅行保険の会社名・証券番号']]],
+ ['緊急連絡先（日本のご家族など）',[['eName','氏名',1],['eRel','ご本人との関係',1],['eTel','電話番号',1,'tel'],['eMail','メールアドレス',0,'email']]],
+ ['英語と参加の目的',[['lv','英語のレベル（自己評価）',1,'radio',['ほぼ話せない','あいさつ程度','日常会話','仕事で使える']],['cert','英語の資格・スコア（あれば）'],['exp','これまでの仕事・アルバイトの経験',0,'area'],['goal','4週間でできるようになりたいこと',0,'area'],['field','興味のある分野',0,'multi',['SNS・動画','商品販売','イベント','事務・経理','その他']],['fieldO','その他の分野（あれば）']]],
+ ['パソコンなどの持ち物',[['pc','ノートパソコン',1,'radio',['持っていて、持参できる','持っているが、持参できない','持っていない']],['pcType','パソコンの種類（持参できる場合）',0,'radio',['Windows','Mac','その他']],['phone','スマートフォン',1,'radio',['iPhone','Android']]]],
+ ['生活面で知っておいてほしいこと（任意）',[['food','食べられないもの',0,'area'],['care','滞在中に配慮が必要なこと',0,'area']]]];
+const TERMS=[
+ ['第1条　本プログラムの内容',['本プログラムは、フィリピン・マニラにある当社グループのオフィスで行う、4週間の研修です。','内容は、オフィスの見学、スタッフへの同行、英語での毎週の振り返り、最終週の発表です。','本プログラムは研修であり、雇用ではありません。給与や報酬は支払われません。','語学の授業は行いません。英語力の向上など、特定の成果を保証するものではありません。','内容や日程は、当社の業務の都合により変わることがあります。その場合は事前にお知らせします。']],
+ ['第2条　期間と場所',['__period__','研修日・時間：月曜〜金曜。時間は開始前にご案内します（現地の祝日と当社の休業日を除く）。','場所：M.S.LAB INC.　Unit 1507 The Orient Square, Don F. Ortigas Jr. Road, Ortigas Center, San Antonio, 1600 City of Pasig, NCR, Second District, Philippines']],
+ ['第3条　参加費と支払い',['__fee__','支払い方法は銀行振込です。振込手数料は参加者の負担です。','__due__','参加費に含まれるものは、4週間の研修、現地生活のサポート、緊急時の日本語サポートです。','__bank__']],
+ ['第4条　参加者が自分で用意するもの',['航空券、宿泊、海外旅行保険、食費、現地の交通費は、参加者が自分で予約し、自分で支払います。','当社は、航空券と宿泊の予約や代金の受け取りを行いません。宿泊先の探し方についての情報提供のみ行います。','参加者は、研修の全期間をカバーする海外旅行保険に加入します。','パスポート、入国に必要な手続きと書類は、参加者が自分の責任で用意します。']],
+ ['第5条　モニターとしてのお願い',['参加者は、モニター価格での参加にあたり、研修中と終了後のアンケートへの回答、感想の提供（文章またはインタビュー）に協力します。','写真・動画の撮影と掲載は、書類4で同意した範囲に限ります。']],
+ ['第6条　参加の取りやめ',['当社は、参加者が次のいずれかにあたる場合、研修を途中で終了させることができます。この場合、参加費は返金しません。（1）この規約または書類3の同意事項に違反したとき（2）現地の法律に違反したとき（3）他の参加者、スタッフ、取引先に迷惑をかける行為を続けたとき（4）申込フォームの内容に重大な誤りがあったとき']],
+ ['第7条　責任の範囲',['研修時間外の行動、移動、宿泊先での出来事は、参加者自身の責任とします。','病気、けが、盗難、紛失については、参加者が加入する海外旅行保険で対応します。','天災、感染症、政府の指示など、当社の力が及ばない理由による中止や変更について、当社は損害を賠償しません。','当社の責任は、当社に故意または重大な過失がある場合を除き、受け取った参加費の金額を上限とします。']],
+ ['第8条　個人情報',['当社は、参加者から受け取った個人情報を、本プログラムの運営、緊急時の連絡、現地での必要な手続きのためだけに使います。本人の同意なく第三者に提供しません。']],
+ ['第9条　その他',['この規約に書かれていないことは、当社と参加者が話し合って決めます。','この規約は日本法に従います。争いが起きた場合は、東京地方裁判所を第一審の専属的合意管轄裁判所とします。']]];
+const CONSENT=[
+ ['オフィスでのルール',['決められた研修時間を守り、遅刻や欠席のときは事前に担当者へ連絡します。','担当者とスタッフの指示に従い、オフィスの設備や備品を大切に使います。','スタッフや取引先に対して、礼儀を持って接します。','研修の目的は見学と学びであることを理解し、給与や報酬を求めません。']],
+ ['秘密保持',['研修中に知った、会社・タレント・取引先・スタッフに関する公開されていない情報を、第三者に話したり、SNSに投稿したりしません。','オフィス内や業務の資料・画面を撮影するときは、事前に担当者の許可を得ます。','研修で受け取った資料やデータは、研修終了時に返却または削除します。','この約束は、研修が終わった後も続きます。']],
+ ['安全と健康',['研修の全期間をカバーする海外旅行保険に加入します。','体調が悪いときや、けが・事故・トラブルがあったときは、すぐに担当者へ連絡します。','研修時間外の外出や旅行は、自分の責任で行います。夜間の一人歩きなど、危険のある行動は避けます。','フィリピンの法律と、滞在先のルールを守ります。']],
+ ['連絡',['緊急のときは、当社が書類1の緊急連絡先に連絡することに同意します。','申込フォームの内容に変更があったときは、すぐに知らせます。']]];
+const MEDIA=[['shoot','研修中の写真・動画を撮影すること'],['face','顔が写った写真・動画を公開すること'],['back','顔が写らない形（後ろ姿・手元など）で公開すること'],['voice','感想やアンケートの回答を公開すること']];
+const DOCS=[['form','書類1','参加申込フォーム','記入'],['terms','書類2','参加規約','読んで確認'],['consent','書類3','参加同意書','署名'],['media','書類4','撮影と掲載の同意書','選択して署名']];
+let docStep=0;
+const docState=(id,k)=>{const a=S.apps[id]||{},ok=S.prep[id]?.ok?.[{form:'form',consent:'consent',media:'media',terms:'consent'}[k]];if(a[k]?.at)return ok&&k!=='terms'?['確認済み','ok']:[a[k].via==='upload'?'画像で提出':'提出済み','ok'];if(a[k]?.draft)return['下書き',''];return['未提出','warn']};
+const yen=n=>Number(n).toLocaleString('ja-JP')+'円';
+function termLine(t){const m=mine()||{},b=S.bank||{};
+  if(t==='__period__')return `開始日：${m.start?jdate(m.start).replace(/（.）/,''):'（スタッフが登録）'}　終了日：${m.end?jdate(m.end).replace(/（.）/,''):'（スタッフが登録）'}`;
+  if(t==='__fee__')return m.fee?`参加費は、モニター参加費として${yen(m.fee)}（税込）です。`:'参加費は、スタッフからご案内する金額です。';
+  if(t==='__due__')return `支払い期限は${S.set.due?jdate(S.set.due).replace(/（.）/,''):'ご案内する日'}です。振込先は下のとおりです。`;
+  if(t==='__bank__')return b.bank?`振込先：${b.bank}　${b.branch||''}　${b.acct||''}　名義 ${b.name||''}`:'振込先は、スタッフからご案内します。';
+  return t}
+const docText=secs=>secs.map(([h,ls])=>`<h3 style="margin:16px 0 6px">${h}</h3><ol style="margin:0;padding-left:22px">${ls.map(l=>`<li>${esc(termLine(l))}</li>`).join('')}</ol>`).join('');
+const sigBox=(v)=>`<label>署名（指でサイン）</label>${v?`<img src="${esc(v)}" alt="署名" style="max-width:280px;background:#fff;border-radius:10px;display:block"><button type="button" class="ghost sm" data-resig style="margin-top:6px">書き直す</button><canvas class="sig" width="600" height="180" style="display:none"></canvas>`:'<canvas class="sig" width="600" height="180"></canvas><button type="button" class="ghost sm" data-sigclear style="margin-top:6px">消す</button>'}`;
+function field([k,l,req,type='text',opts],v){
+  const r=req?' required':'',lab=`${esc(l)}${req?' <span class="badge warn">必須</span>':''}`;
+  if(type==='radio')return `<fieldset class="fs"><legend>${lab}</legend><div class="chips">${opts.map(o=>`<label class="opt"><input type="radio" name="${k}" value="${esc(o)}" ${v===o?'checked':''}${r}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`;
+  if(type==='multi')return `<fieldset class="fs"><legend>${lab}</legend><div class="chips">${opts.map(o=>`<label class="opt"><input type="checkbox" name="${k}" value="${esc(o)}" ${(v||[]).includes(o)?'checked':''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`;
+  if(type==='area')return `<label for="f-${k}">${lab}</label><textarea id="f-${k}" name="${k}"${r}>${esc(v||'')}</textarea>`;
+  return `<label for="f-${k}">${lab}</label><input id="f-${k}" name="${k}" type="${type}" value="${esc(v||'')}"${r}${type==='number'?' min="18"':''}>`;
+}
+function rDocs(){
+  const up=Object.values(S.apps[me]||{}).some(x=>x?.via==='upload');if($('dApp').dataset.auto!==String(up)){$('dApp').dataset.auto=up;$('dApp').open=!up}
+  if(!$('upKey').options.length)$('upKey').innerHTML=UPK.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+  if(upCache[me]===undefined||upCache[me]===null){upCache[me]=[];loadUploads(me,$('upList'))}
+  const A=S.apps[me]||{},m=mine()||{};
+  put('dSteps',DOCS.map(([k,n,t],i)=>{const [s,c]=docState(me,k);return `<button class="step ${i===docStep?'on':''}" data-dstep="${i}"><b>${n}</b><span>${t}</span><em class="badge ${c}">${s}</em></button>`}).join(''));
+  const [k,n,t,act]=DOCS[docStep],d=A[k]||{},sent=d.at?`<p class="badge ok" style="margin:0 0 10px">${new Date(d.at).toLocaleDateString('ja-JP')} 提出済み（直して出しなおせます）</p>`:'';
+  let h=`<form class="card" data-form data-doc="${k}"><h3>${n}　${t}</h3><p class="note">${act}してください。</p>${sent}`;
+  if(k==='form'){const f=d.data||{};if(!f.kanji&&m.nick)f.kana=f.kana||'';h+=FORM.map(([sec,fs])=>`<h3 style="margin:22px 0 4px;color:var(--blue2)">${sec}</h3>${fs.map(x=>field(x,f[x[0]])).join('')}`).join('')+`<p class="note" style="margin-top:16px">パスポートと同じ表記でご記入ください。</p>${sigBox(d.sig)}`}
+  if(k==='terms')h+=`<p>株式会社M.S.LAB（東京都千代田区外神田2-9-3）が行うマニラ研修プログラム（オフィス留学）に参加する方と当社との間の決まりです。</p>${docText(TERMS)}<label style="margin-top:18px;font-weight:700"><input type="checkbox" name="agree" required ${d.at?'checked':''}> 参加規約を読んで、理解しました</label>`;
+  if(k==='consent')h+=`<p>私は、マニラ研修プログラムへの参加にあたり、書類2の参加規約を読んで理解し、次のことに同意します。</p>${docText(CONSENT)}<label for="c-name">氏名</label><input id="c-name" name="name" required value="${esc(d.name||'')}">${sigBox(d.sig)}`;
+  if(k==='media'){const v=d.data||{};h+=`<p>研修の様子を、今後の参加者への案内に使わせていただくためのお願いです。<b>同意は任意</b>で、同意しなくても研修の内容や参加費は変わりません。</p><p class="note">使う場所：当社のSNS（Threads、Instagram、TikTok など）、ウェブサイトと案内ページ、説明用の資料</p>${MEDIA.map(([q,l])=>`<fieldset class="fs"><legend>${l}</legend><div class="chips">${['同意する','同意しない'].map(o=>`<label class="opt"><input type="radio" name="${q}" value="${o}" required ${v[q]===o?'checked':''}><span>${o}</span></label>`).join('')}</div></fieldset>`).join('')}<fieldset class="fs"><legend>公開するときに名前を出すこと</legend><div class="chips">${['本名','下の名前のみ','ニックネーム','出さない'].map(o=>`<label class="opt"><input type="radio" name="nameShow" value="${o}" required ${v.nameShow===o?'checked':''}><span>${o}</span></label>`).join('')}</div></fieldset><label for="m-nick">ニックネーム（選んだ場合）</label><input id="m-nick" name="nick" value="${esc(v.nick||'')}"><h3 style="margin:16px 0 6px">約束</h3><ol style="margin:0;padding-left:22px"><li>公開の前に、使う写真・動画を本人に確認します。</li><li>使用料や出演料はお支払いしません。</li><li>同意はいつでも取り消せます。取り消しの連絡を受けた後は新しく使わず、当社が管理する掲載分は14日以内に削除します。</li><li>第三者がすでに保存・転載したものは、当社で削除できない場合があります。</li><li>本人の評判を傷つける使い方はしません。</li></ol><label for="m-name">氏名</label><input id="m-name" name="name" required value="${esc(d.name||'')}">${sigBox(d.sig)}`}
+  h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">${k==='form'?'<button class="ghost" name="save" value="0" formnovalidate>下書き保存</button>':''}<button class="pri" name="save" value="1" style="flex:1">${k==='terms'?'確認しました':'提出する'}</button></div><p class="note">提出した内容は、ご本人と運営者（国分）だけが見られます。</p></form>`;
+  if($('dBody').dataset.step!=String(docStep)){delete $('dBody').querySelector('[data-form]')?.dataset.dirty;$('dBody').dataset.step=docStep}
+  put('dBody',h);initSig();
+}
+function initSig(){document.querySelectorAll('canvas.sig:not([data-i])').forEach(c=>{c.dataset.i=1;const g=c.getContext('2d');g.lineWidth=4;g.lineCap='round';g.strokeStyle='#0e1a5c';let on=false;
+  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);const [x,y]=pt(e);g.beginPath();g.moveTo(x,y);c.dataset.drawn=1;c.closest('[data-form]').dataset.dirty=1};
+  c.onpointermove=e=>{if(!on)return;const [x,y]=pt(e);g.lineTo(x,y);g.stroke()};
+  c.onpointerup=c.onpointercancel=()=>on=false;})}
+function sigData(f){const c=f.querySelector('canvas.sig');if(!c?.dataset.drawn)return null;const o=document.createElement('canvas');o.width=300;o.height=90;const g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,300,90);g.drawImage(c,0,0,300,90);return o.toDataURL('image/png')}
+async function submitDoc(f,fin){
+  const k=f.dataset.doc,prev=S.apps[me]?.[k]||{},fd=new FormData(f),o={};
+  if(k==='form'){const data={};FORM.forEach(([,fs])=>fs.forEach(([key,,,type])=>data[key]=type==='multi'?fd.getAll(key):(fd.get(key)||'').trim()));o.data=data}
+  if(k==='media'){const v={};[...MEDIA.map(x=>x[0]),'nameShow','nick'].forEach(q=>v[q]=fd.get(q)||'');o.data=v}
+  if(fd.get('name')!==null)o.name=(fd.get('name')||'').trim();
+  const sig=sigData(f);if(sig)o.sig=sig;else if(prev.sig&&f.querySelector('canvas.sig')?.style.display==='none')o.sig=prev.sig;
+  if(fin&&k!=='terms'&&!o.sig){toast('署名をお願いします（枠の中に指でサイン）');return}
+  if(fin)o.at=Date.now();else{o.draft=Date.now();if(prev.at)o.at=prev.at}
+  await upsert('apps/'+me,{[k]:o});
+  if(fin){const map={form:'form',consent:'consent',media:'media'};if(map[k])await upsert('prep/'+me,{done:{[map[k]]:true}});
+    toast(`${DOCS.find(x=>x[0]===k)[1]}を提出しました！`);delete f.dataset.dirty;if(docStep<3){docStep++;render();scrollTo(0,0)}}
+  else{toast('下書きを保存しました');delete f.dataset.dirty}
+}
+function appsAdmin(id){
+  if(!isOwner)return '<div class="note">Only the owner can open documents. / 書類はオーナーだけが見られます。</div>';
+  const A=S.apps[id];if(!A)return'<div class="empty">—</div>';
+  let h='';
+  DOCS.forEach(([k,n,t])=>{const d=A[k];h+=`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${n} ${t}</b> ${d?.at?`<span class="badge ok">${new Date(d.at).toLocaleDateString('ja-JP')}</span>`:d?.draft?'<span class="badge">draft</span>':'<span class="badge warn">—</span>'}`;
+    if(k==='form'&&d?.data)h+=`<div class="ref">${FORM.map(([sec,fs])=>`【${sec}】\n`+fs.map(([key,l])=>{const v=d.data[key];return `${l}：${Array.isArray(v)?v.join('、'):v||''}`}).join('\n')).map(esc).join('\n\n')}</div>`;
+    if(k==='media'&&d?.data)h+=`<div class="ref">${MEDIA.map(([q,l])=>`${l}：${d.data[q]}`).concat([`名前：${d.data.nameShow} ${d.data.nick||''}`]).map(esc).join('\n')}</div>`;
+    if(d?.name)h+=`<div class="note">氏名：${esc(d.name)}</div>`;
+    if(d?.sig?.startsWith('data:image/png'))h+=`<img src="${esc(d.sig)}" alt="signature" style="max-width:200px;background:#fff;border-radius:8px;margin-top:4px">`;
+    h+='</div>'});
+  h+=`<div style="margin-top:8px"><button class="sm" data-upshow="${esc(id)}">Show uploaded pages / 提出された画像を見る</button><div data-upbox="${esc(id)}" style="margin-top:8px"></div></div>`;
+  return h+`<button class="sm" data-copyapp="${esc(id)}" style="margin-top:8px">Copy form / 申込内容をコピー</button>`;
+}
+
+/* ---------- upload already-filled documents (photo or PDF) ---------- */
+const UPK=[['all','全部（4つの書類が入ったPDF・写真）'],['form','書類1 参加申込フォーム'],['consent','書類3 参加同意書'],['media','書類4 撮影と掲載の同意書']];
+let pdfjsP=null;
+const loadJS=src=>new Promise((r,j)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.append(s)});
+function pdfjs(){return pdfjsP||(pdfjsP=(async()=>{const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await loadJS(B+'pdf.worker.min.js');await loadJS(B+'pdf.min.js');return window.pdfjsLib})())}
+async function fitJpeg(src){
+  let w=src.width,h=src.height,s=Math.min(1,1500/Math.max(w,h)),q=.8,out='';
+  for(let i=0;i<8;i++){const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<230000)return out;if(q>.55)q-=.1;else s*=.85}
+  return out.length<250000?out:null;
+}
+async function filePages(f,onp){
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+    const lib=await pdfjs();const pdf=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),disableWorker:true}).promise;const out=[];
+    for(let i=1;i<=Math.min(pdf.numPages,20);i++){onp?.(i,pdf.numPages);const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;out.push(await fitJpeg(c))}
+    return out;
+  }
+  return [await fitJpeg(await createImageBitmap(f))];
+}
+async function doUpload(){
+  const files=[...$('upFile').files],key=$('upKey').value;if(!files.length)return toast('ファイルを選んでください');
+  const btn=$('upGo');btn.disabled=true;
+  try{
+    let pages=[];
+    for(const f of files){btn.textContent='読み込み中…';pages.push(...await filePages(f,(i,n)=>btn.textContent=`変換中 ${i}/${n}`))}
+    if(pages.some(p=>!p))throw{msg:'大きすぎるページがあります。写真で撮りなおしてください。'};
+    const now=Date.now(),col=db.collection(`apps/${me}/files`);
+    for(let i=0;i<pages.length;i++){btn.textContent=`送信中 ${i+1}/${pages.length}`;await col.doc(`${key}-${now}-${i}`).set({key,at:now,page:i+1,of:pages.length,img:pages[i]})}
+    const keys=key==='all'?['form','terms','consent','media']:[key];const o={};keys.forEach(k=>o[k]={at:now,via:'upload',pages:pages.length});
+    await upsert('apps/'+me,o);
+    const pk={};keys.forEach(k=>{if(k!=='terms')pk[k]=true});await upsert('prep/'+me,{done:pk});
+    $('upFile').value='';upCache[me]=null;toast(`${pages.length}ページを提出しました！`);render();
+  }catch(e){toast(e?.msg||(e?.code==='quota_exceeded'?'保存の容量がいっぱいです。スタッフに連絡してください。':'うまく送れませんでした。写真で撮って送ってみてください。'))}
+  btn.disabled=false;btn.textContent='提出する';
+}
+const upCache={};
+async function loadUploads(id,el){
+  el.innerHTML='<span class="note">読み込み中…</span>';
+  try{const s=await db.collection(`apps/${id}/files`).get();const L=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at||a.page-b.page);upCache[id]=L;
+    el.innerHTML=L.length?`<div class="thumbs">${L.map(x=>`<figure><img src="${esc(x.img)}" alt="" data-zsrc="1"><figcaption>${esc((UPK.find(u=>u[0]===x.key)||[,''])[1].split('（')[0])} p.${x.page}</figcaption>${id===me?`<button class="ghost sm" data-updel="${esc(x.id)}">削除</button>`:''}</figure>`).join('')}</div>`:'<span class="note">アップロードはまだありません。</span>'}
+  catch{el.innerHTML='<span class="note">読み込めませんでした。</span>'}
+}
+
+/* ---------- check-in sheet ---------- */
+let mode='in',photo=null,geo=null;
+function openSheet(m){
+  const online=role()==='online';
+  mode=m;photo=null;$('shFile').value='';$('shot').querySelector('img')?.remove();
+  $('shotTxt').innerHTML=online?'写真は任意です<br>（Zoomの画面などでもOK）':m==='in'?'ここをタップして<br>自撮りを撮る（オフィスで）':'ここをタップして<br>帰る前の写真を撮る';
+  $('shT').textContent=m==='in'?'チェックイン':'チェックアウト';
+  $('shSub').textContent=m==='in'?(online?'朝のZoomに入ったら、ひとことでチェックイン。':'オフィスで自撮りを1枚。後ろにオフィスが少し写るとベストです。'):'今日もおつかれさまでした。写真と3行のふりかえりを送りましょう。';
+  $('shInPart').style.display=m==='in'?'':'none';$('shOutPart').style.display=m==='out'?'':'none';$('shCodeBox').style.display=online||S.set.lat?'none':'';
+  geo=null;const lo=$('shLoc');lo.style.display='none';
+  if(!online&&S.set.lat){lo.style.display='';lo.className='loc';lo.textContent='📍 位置を確認しています…';
+    geo=GL.locate().then(g=>{if(g.error){lo.className='loc warn';lo.innerHTML=g.error==='denied'?'📍 位置情報がオフです。<br>iPhone：設定 → プライバシー → 位置情報 → Safari を「使用中のみ」にしてください。':'📍 位置がわかりませんでした（このまま送ることもできます）'}
+      else{const d=GL.dist(g,{lat:+S.set.lat,lng:+S.set.lng}),r=(+S.set.radius||200)+Math.min(g.acc||0,150);g.near=d<=r;lo.className='loc '+(g.near?'ok':'warn');lo.textContent=g.near?'📍 オフィスの近くにいます ✓':`📍 オフィスから ${d>=1000?(d/1000).toFixed(1)+'km':d+'m'} はなれています`}return g})}
+  $('sh').classList.add('on');
+}
+$('shX').onclick=()=>$('sh').classList.remove('on');
+$('shFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{photo=await shrink(f);$('shot').querySelector('img')?.remove();const im=new Image();im.src=URL.createObjectURL(photo);im.alt='';$('shot').prepend(im);$('shotTxt').textContent=''}catch{toast('写真を読み込めませんでした。もう一度お試しください。')}};
+async function shrink(f,max=900){
+  const b=await createImageBitmap(f),s=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');
+  c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  return await new Promise((r,j)=>c.toBlob(x=>x?r(x):j(),'image/jpeg',.78));
+}
+$('shGo').onclick=async()=>{
+  const online=role()==='online';
+  if(!photo&&!online)return toast('写真を撮ってください');
+  if(photo&&!assets)return toast('写真を保存できません。スタッフに「編集者」として招待してもらってください。');
+  const btn=$('shGo');btn.disabled=true;btn.textContent='送っています…';
+  try{
+    const g=geo?await geo:null,loc=g?(g.error?{loc:g.error}:{lat:g.lat,lng:g.lng,acc:g.acc}):{};
+    const pid=photo?(await assets.upload(photo)).id:'',k=today(),ref=db.doc(`att/${k}_${me}`),now=Date.now();
+    if(mode==='in'){
+      const code=$('shCode').value.trim(),ok=online||(g?!!g.near:!!(S.code?.date===k&&code&&code===S.code.code));
+      await ref.set({uid:me,date:k,in:{at:now,photo:pid,code,codeOk:ok,note:$('shNote').value.trim(),...loc},lunch:[]});
+      toast(ok?'チェックインしました！今日もいってらっしゃい':g?'チェックインしました（オフィスの位置を確認できませんでした）':'チェックインしました（コードが違うか未入力です）');
+      $('shCode').value='';$('shNote').value='';
+    }else{
+      await ref.update({out:{...loc,at:now,photo:pid,l1:$('shL1').value.trim(),l2:$('shL2').value.trim(),l3:$('shL3').value.trim()}});
+      toast('おつかれさまでした！');['shL1','shL2','shL3'].forEach(i=>$(i).value='');
+    }
+    $('sh').classList.remove('on');
+  }catch(e){toast(e?.code==='quota_exceeded'?'保存の容量がいっぱいです。スタッフに連絡してください。':'送れませんでした。電波を確認して、もう一度。')}
+  btn.disabled=false;btn.textContent='送る';
+};
+
+/* ---------- SOS ---------- */
+let sosKind=SOSK[0];
+$('sosBtn').onclick=()=>{$('sosKinds').innerHTML=SOSK.map(k=>`<button class="${k===sosKind?'on':''}" data-sosk="${esc(k)}">${esc(k)}</button>`).join('');$('sosTel').innerHTML=telHTML();$('sosSh').classList.add('on')};
+$('sosX').onclick=()=>$('sosSh').classList.remove('on');
+$('sosGo').onclick=async()=>{try{await db.collection('sos').add({uid:me,at:Date.now(),kind:sosKind,msg:$('sosMsg').value.trim(),resolved:false});$('sosMsg').value='';$('sosSh').classList.remove('on');toast('スタッフに知らせました。急ぐときは電話もしてください。')}catch{toast('送れませんでした。電話してください。')}};
+
+/* ---------- clicks ---------- */
+async function upsert(path,data){const r=db.doc(path),s=await r.get();if(s.exists)await r.update(data);else await r.set(data)}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button,img[data-zoom],img[data-zsrc]');if(!t)return;
+  const d=t.dataset;
+  if(d.ck)return openSheet(d.ck);
+  if(d.zoom){$('zoomImg').src=img(d.zoom);$('zoom').style.display='grid';return}
+  if(d.say){try{await tts.speak(d.say,{language:'en',rate:.9})}catch{}return}
+  if(t.id==='upGo')return doUpload();
+  if(d.upshow){loadUploads(d.upshow,document.querySelector(`[data-upbox="${CSS.escape(d.upshow)}"]`));return}
+  if(d.updel){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='本当に？';return}try{await db.doc(`apps/${me}/files/${d.updel}`).delete();loadUploads(me,$('upList'))}catch{toast('削除できませんでした')}return}
+  if(d.zsrc){$('zoomImg').src=t.src;$('zoom').style.display='grid';return}
+  if(d.dstep){docStep=+d.dstep;render();scrollTo(0,0);return}
+  if('sigclear' in d){const c=t.parentElement.querySelector('canvas.sig');c.getContext('2d').clearRect(0,0,c.width,c.height);delete c.dataset.drawn;return}
+  if('resig' in d){const w=t.parentElement;w.querySelector('img')?.remove();t.style.display='none';w.querySelector('canvas.sig').style.display='block';w.closest('[data-form]').dataset.dirty=1;return}
+  if(d.copyapp){try{await navigator.clipboard.writeText(document.querySelector(`[data-k="ap-${CSS.escape(d.copyapp)}"] .ref`)?.textContent||'');toast('Copied')}catch{toast('Copy was blocked')}return}
+  if(d.sosk){sosKind=d.sosk;$('sosKinds').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(d.sl){const s=$('prSlides');s.scrollBy({left:s.clientWidth*+d.sl,behavior:'smooth'});return}
+  if('lvedit' in d){$(d.lvedit).dataset.edit=1;render();return}
+  if('lvopen' in d){$('prLevel').dataset.edit=1;render();return}
+  if('svedit' in d){const s={...S.survey[me]};delete s.sent;S.survey[me]=s;render();return}
+  if(d.addl){const ta=$('pr-learned');ta.value=(ta.value?ta.value+'\n':'')+'- '+d.addl;ta.closest('form').dataset.dirty=1;return}
+  if('polish' in d||'polishp' in d){
+    const f=t.closest('form');t.disabled=true;t.textContent='整えています…';
+    try{
+      if('polish' in d){const ta=f.querySelector('textarea');const out=await polish(ta.value,'weekly report');if(out){ta.value=out;f.dataset.dirty=1}}
+      else{const tas=[...f.querySelectorAll('textarea')];const src=tas.map(x=>`## ${x.name}\n${x.value}`).join('\n\n');const out=await polish(src,'presentation notes (keep the ## headings exactly)');
+        out.split(/^## /m).forEach(b=>{const [hd,...rest]=b.split('\n');const ta=tas.find(x=>x.name===hd.trim());if(ta)ta.value=rest.join('\n').trim()});f.dataset.dirty=1}
+      toast('整えました。確認して保存してください');
+    }catch(err){toast(err?.code==='rate_limited'?'少し時間をおいてください':'うまくいきませんでした')}
+    t.disabled=false;t.textContent='Claudeで英語を整える';return}
+  if(d.cert!==undefined&&t.tagName==='BUTTON'){
+    const c=await drawCert(me);const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    try{if(!dl)throw 0;await dl.save({filename:'certificate.png',data:blob});toast('保存しました')}catch{toast('画像を長押しして保存してください')}
+    return}
+  if(!db)return;
+  try{
+  if(d.lunch!==undefined){const a=myAtt();if(!a)return;const l=new Set(a.lunch||[]);l.has(d.lunch)?l.delete(d.lunch):l.add(d.lunch);t.classList.toggle('on');await db.doc('att/'+a.id).update({lunch:[...l]})}
+  if(t.id==='lunchAddB'){const a=myAtt(),v=$('lunchAdd').value.trim();if(!a||!v)return;const l=new Set(a.lunch||[]);l.add(v);t.closest('[data-form]').dataset.dirty='';delete t.closest('[data-form]').dataset.dirty;$('lunchAdd').value='';await db.doc('att/'+a.id).update({lunch:[...l]})}
+  if(d.done){const x=S.missions.find(m=>m.id===d.done);if(!x)return;const on=!x.doneBy?.[me];t.classList.toggle('on',on);await db.doc('missions/'+x.id).update({doneBy:{[me]:on?Date.now():null}})}
+  if(d.prep){const on=!S.prep[me]?.done?.[d.prep];t.classList.toggle('on',on);await upsert('prep/'+me,{done:{[d.prep]:on}})}
+  if(d.okid){await upsert('prep/'+d.okid,{ok:{[d.okk]:!S.prep[d.okid]?.ok?.[d.okk]}})}
+  if(d.sosok){await db.doc('sos/'+d.sosok).update({resolved:true,by:me});toast('OK')}
+  if(d.mdel){if(t.dataset.sure){await db.doc('missions/'+d.mdel).delete();toast('Deleted / 削除しました')}else{t.dataset.sure=1;t.textContent='Delete?';setTimeout(()=>{delete t.dataset.sure;t.textContent='✕'},3000)}}
+  if(d.medit){const x=S.missions.find(m=>m.id===d.medit);if(!x)return;editId=x.id;$('mDaily').checked=x.date==='daily';$('mDate').value=x.date==='daily'?'':x.date;$('mTime').value=x.time||'';$('mEnd').value=x.end||'';$('mTitle').value=x.title||'';$('mDetail').value=x.detail||'';$('mLead').value=x.lead||'';$('mFor').value=x.for||'all';$('mFormT').textContent='Edit mission / 編集';$('mCancel').style.display='';$('mForm').scrollIntoView({behavior:'smooth'})}
+  if(d.fb){const w=t.closest('[data-form]'),v=w.querySelector('input').value.trim();await db.doc(d.fb).update({fb:v,fbBy:me});delete w.dataset.dirty;toast('Sent / 送りました')}
+  }catch{toast('保存できませんでした / Could not save')}
+});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id==='toStaff'){LS('gl-staff','1');location.hash='#admin';route()}
+  if(t.id==='toUser'){LS('gl-staff','0');location.hash='#today';route()}});
+document.addEventListener('change',e=>{if(e.target.id==='pvStart'&&e.target.value){LS('gl-start',e.target.value);render()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-dgo]');if(a)docStep=+a.dataset.dgo},true);
+$('zoom').onclick=()=>$('zoom').style.display='none';
+document.addEventListener('change',async e=>{
+  const d=e.target.dataset;if(!db)return;
+  try{
+  if(d.role&&isOwner)await db.doc('members/'+d.role).update({role:e.target.value});
+  if(d.start)await db.doc('members/'+d.start).update({start:e.target.value});
+  if(d.end)await db.doc('members/'+d.end).update({end:e.target.value});
+  if(d.fee)await db.doc('members/'+d.fee).update({fee:+e.target.value||0});
+  if(d.swp)await db.doc('members/'+d.swp).update({swp:e.target.checked});
+  if(d.cert&&e.target.type==='checkbox')await db.doc('members/'+d.cert).update({cert:e.target.checked,certDate:today()});
+  }catch{toast('Could not save / 保存できませんでした')}
+});
+document.addEventListener('submit',async e=>{
+  const f=e.target,d=f.dataset;
+  if(f.id==='mForm'||f.id==='sForm'||f.id==='jForm')return;
+  e.preventDefault();if(!db)return;
+  const fd=new FormData(f),fin=e.submitter?.value==='1';
+  try{
+  if(d.doc){await submitDoc(f,fin);render();return}
+  if(d.rep){await db.doc(`reports/${me}_w${d.rep}`).set({uid:me,week:+d.rep,text:fd.get('text'),submitted:fin||!!S.reports[`${me}_w${d.rep}`]?.submitted,at:Date.now(),fb:S.reports[`${me}_w${d.rep}`]?.fb||'',fbBy:S.reports[`${me}_w${d.rep}`]?.fbBy||''});toast(fin?'提出しました！':'保存しました')}
+  if('pres' in d){const o={uid:me,at:Date.now()};PRF.forEach(([k])=>o[k]=fd.get(k));if(fin)o.done=true;await upsert('pres/'+me,o);toast(fin?'完成！発表がんばって':'保存しました')}
+  if(d.level){const o={};LEVELQ.forEach(([k])=>o[k]=+fd.get(`${d.level}-${k}`)||0);o.intro=fd.get('intro')||'';await upsert('level/'+me,{[d.level]:o});document.querySelectorAll('[data-edit]').forEach(x=>delete x.dataset.edit);toast('保存しました')}
+  if('survey' in d){const o={sent:true,at:Date.now()};['sat','rec','good','better','voice','pub'].forEach(k=>o[k]=fd.get(k)||'');await db.doc('survey/'+me).set(o);toast('ありがとうございました！')}
+  if(d.arr){const o={};['date','time','flight','place','driver','note'].forEach(k=>o[k]=fd.get(k)||'');const ph=fd.get('photo');if(ph&&ph.size){if(!assets)throw 0;o.driverPhoto=(await assets.upload(await shrink(ph,500))).id}await db.doc('members/'+d.arr).update({arrival:o});toast('Saved / 保存しました')}
+  delete f.dataset.dirty;render();
+  }catch{toast('保存できませんでした / Could not save')}
+});
+$('aCodeBtn').onclick=async()=>{try{await db.doc('office/code').set({date:today(),code:String(Math.floor(1000+Math.random()*9000)),by:me})}catch{toast('Could not save')}};
+$('mView').onchange=rAdmin;
+let editId=null;
+const resetM=()=>{editId=null;$('mForm').reset();$('mDate').value=today();$('mFormT').textContent='Add a mission / ミッションを追加';$('mCancel').style.display='none'};
+$('mCancel').onclick=resetM;
+$('mForm').onsubmit=async e=>{e.preventDefault();
+  const daily=$('mDaily').checked,date=daily?'daily':($('mDate').value||today());
+  const body={date,time:$('mTime').value,end:$('mEnd').value,title:$('mTitle').value.trim(),detail:$('mDetail').value.trim(),lead:$('mLead').value.trim(),for:$('mFor').value||'all',by:me};
+  if(!body.title)return;
+  try{if(editId)await db.doc('missions/'+editId).update(body);else await db.collection('missions').add({...body,doneBy:{}});
+    toast('Saved / 保存しました');if(!daily)$('mView').value=date;resetM();rAdmin()}catch{toast('Could not save')}
+};
+$('sForm').oninput=()=>$('sForm').dataset.dirty=1;
+$('sForm').onsubmit=async e=>{e.preventDefault();try{await db.doc('office/settings').set({start:$('sStart').value,end:$('sEnd').value,contacts:$('sContacts').value,zoom:$('sZoom').value.trim(),due:$('sDue').value,lunch:$('sLunch').value,...(()=>{const la=parseFloat($('sLat').value),ln=parseFloat($('sLng').value),r=parseInt($('sRad').value)||200;return isFinite(la)&&isFinite(ln)?{lat:la,lng:ln,radius:r}:{}})()});delete $('sForm').dataset.dirty;toast('Saved / 保存しました')}catch{toast('Could not save')}};
+$('sHere').onclick=async()=>{const n=$('sHereNote');n.textContent='Finding location… / 位置を確認中…';const g=await GL.locate(20000);
+  if(g.error){n.textContent=g.error==='denied'?'Location is off. Allow it in Settings. / 位置情報をオンにしてください':'Could not get location. Try again. / もう一度ためしてください';return}
+  $('sLat').value=g.lat;$('sLng').value=g.lng;if(!$('sRad').value)$('sRad').value=200;$('sForm').dataset.dirty=1;n.textContent=`OK (±${g.acc}m). Press Save. / 「保存」を押してください`};
+$('aCsv').onclick=async()=>{
+  const rows=[['date','name','role','in','out','at_office','distance_m','code_ok','morning','learned','shadowed','tomorrow','lunch','comment']].concat(S.att.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(a=>[a.date,nameOf(a.uid),role(a.uid),hm(a.in?.at),hm(a.out?.at),a.in?.near===true?'yes':a.in?.near===false?'no':'',a.in?.dist??'',a.in?.codeOk?'yes':'no',a.in?.note,a.out?.l1,a.out?.l2,a.out?.l3,(a.lunch||[]).join(' / '),a.fb]));
+  const tsv=rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(tsv);toast('Copied / コピーしました')}catch{toast('Copy was blocked / コピーできませんでした')}
+};
+$('jRole').onchange=()=>$('jDates').style.display=$('jRole').value?'':'none';
+$('jForm').onsubmit=async e=>{e.preventDefault();
+  const r=isOwner?'owner':$('jRole').value;
+  try{await db.doc('members/'+me).set({nick:$('jName').value.trim(),role:r,start:isOwner?'':$('jStart').value,end:isOwner?'':$('jEnd').value,swp:false,joined:Date.now()});$('jn').classList.remove('on')}
+  catch{toast('登録できませんでした。国分さんに「編集者（Editor）」として招待してもらってください。')}
+};
+
+/* ---------- boot ---------- */
+function gate(msg){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('tabs').style.display='none';$('gate').style.display='block';$('gate').innerHTML=`<div class="card" style="margin-top:30px;text-align:center"><img src="mark.png" alt="" style="width:72px"><h2>オフィス留学</h2><p>${msg}</p></div>`;$('meBox').textContent=''}
+const sub=(q,key,fn)=>{const tm=setTimeout(()=>{if(!S.ready[key])toast('つながりにくいようです。少し待ってください。')},10000);
+  q.onSnapshot(s=>{clearTimeout(tm);fn(s);if(!s.metadata.fromCache)S.ready[key]=1;afterData()},()=>{clearTimeout(tm);S.ready[key]=1;render()})};
+let asked=false;
+function afterData(){
+  if(S.members[me]?.role==='owner')isOwner=true;
+  if(S.ready.members&&!S.members[me]&&!asked){asked=true;
+    if(isOwner){$('jRole').closest('form').querySelector('[for=jRole]').style.display='none';$('jRole').style.display='none';$('jDates').style.display='none'}
+    $('jn').classList.add('on')}
+  const ids=Object.keys(S.members).filter(i=>!S.names[i]);
+  if(ids.length&&user?.profiles)user.profiles(ids).then(ps=>{let ch=0;for(const i of ids){const n=ps?.[i]?.name;if(n){S.names[i]=n;ch=1}}if(ch)render()}).catch(()=>{});
+  drawTabs();render();
+}
+async function boot(){
+  $('mDate').value=today();$('mView').value=today();
+  db=await claude.use('db');
+  if(!db)return gate('うまく読み込めませんでした。ページを開きなおしてください。');
+  user=await claude.use('user');
+  me=await user?.id?.();
+  if(!me)return gate('ログインを確認できませんでした。ページを開きなおしてください。');
+  isOwner=!!(await user.isOwner?.().catch(()=>false));
+  $('iLogout').onclick=()=>GL.logout();GL.onImg=()=>render();
+  [assets,sample,tts,dl]=await Promise.all(['assets','sample','tts','downloads'].map(n=>claude.use(n).catch(()=>null)));
+  try{const p=await user.me?.();if(p?.name){S.names[me]=p.name;if(!$('jName').value)$('jName').value=p.name}}catch{}
+  const all=(c,key,f)=>sub(db.collection(c),key,s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o)});
+  all('members','members',o=>S.members=o);
+  all('prep','prep',o=>S.prep=o);all('reports','reports',o=>S.reports=o);all('pres','pres',o=>S.pres=o);all('level','level',o=>S.level=o);all('survey','survey',o=>S.survey=o);all('apps','apps',o=>S.apps=o);sub(db.doc('office/bank'),'bank',s=>{S.bank=s.exists?s.data():{}});
+  sub(db.collection('missions'),'missions',s=>{S.missions=s.docs.map(d=>({id:d.id,...d.data()}))});
+  sub(db.collection('att').orderBy('date','desc').limit(1000),'att',s=>{S.att=s.docs.map(d=>({id:d.id,...d.data()}))});
+  sub(db.collection('sos').orderBy('at','desc').limit(50),'sos',s=>{S.sos=s.docs.map(d=>({id:d.id,...d.data()}))});
+  sub(db.doc('office/code'),'code',s=>{S.code=s.exists?s.data():null});
+  sub(db.doc('office/settings'),'set',s=>{S.set=s.exists?s.data():{}});
+  route();
+  setInterval(()=>{if(view()==='today'&&!document.querySelector('.sheet.on'))rToday()},60000);
+}
+route();
+GL.start(boot);
+}
+</script>
+
+</body>
+</html>
