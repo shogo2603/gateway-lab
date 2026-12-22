@@ -12,7 +12,7 @@
   function fail(error) {
     const m = String(error?.message || error || '');
     const e = new Error(m);
-    e.code = /too large/.test(m) ? 'quota_exceeded' : /not found/.test(m) ? 'not_found' : /row-level security|not allowed|permission/.test(m) ? 'permission_denied' : 'unavailable';
+    e.code = /not at office/.test(m) ? 'not_at_office' : /too large/.test(m) ? 'quota_exceeded' : /not found/.test(m) ? 'not_found' : /row-level security|not allowed|permission/.test(m) ? 'permission_denied' : 'unavailable';
     throw e;
   }
 

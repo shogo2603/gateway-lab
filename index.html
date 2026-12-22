@@ -299,8 +299,8 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
     <label for="sLunch">Lunch buddies / ランチ仲間の候補（カンマ区切り）</label><input id="sLunch" placeholder="Clares, Rielle, Juu">
     <label>Office location for check-in / チェックインに使うオフィスの位置</label>
     <p class="note" style="margin:0 0 6px">Press the button while you are inside the office. / オフィスの中でボタンを押してください。</p>
-    <div class="grid2" style="gap:8px;grid-template-columns:1fr 1fr 90px"><input id="sLat" inputmode="decimal" placeholder="lat 14.58…" aria-label="latitude"><input id="sLng" inputmode="decimal" placeholder="lng 121.06…" aria-label="longitude"><input id="sRad" inputmode="numeric" placeholder="200" aria-label="radius (m)"></div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button type="button" class="ghost" id="sHere">📍 Use my location now / 今いる場所にする</button><span class="note" id="sHereNote">Radius (m) / はんい（メートル）: 200 is a good start</span></div>
+    <div class="grid2" style="gap:8px;grid-template-columns:1fr 1fr 90px"><input id="sLat" inputmode="decimal" placeholder="lat 14.58…" aria-label="latitude"><input id="sLng" inputmode="decimal" placeholder="lng 121.06…" aria-label="longitude"><input id="sRad" inputmode="numeric" placeholder="300" aria-label="radius (m)"></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button type="button" class="ghost" id="sHere">📍 Use my location now / 今いる場所にする</button><button type="button" class="ghost" id="sOrient">🏢 The Orient Square</button><span class="note" id="sHereNote">Radius (m) / はんい（メートル）: 300</span></div>
     <button class="pri" type="submit" style="margin-top:12px">Save / 保存</button>
   </form>
   <h2>History / 出欠の記録</h2>
@@ -371,6 +371,7 @@ const edate=k=>{if(!k)return'';const [y,m,d]=k.split('-').map(Number);return new
 const dnum=k=>{const [y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)};
 const img=id=>GL.img(id);
+const OFFICE={lat:14.5853,lng:121.0613,radius:300};const office=()=>S.set.lat?{lat:+S.set.lat,lng:+S.set.lng,radius:+S.set.radius||300}:OFFICE;const mustBeNear=()=>['participant'].includes(role());
 function ckBadge(x,lang){if(!x)return '';const en=lang==='en';
   if(x.near===true)return `<span class="badge">📍 ${en?'office':'オフィスで確認'}${en&&x.dist!=null?' '+x.dist+'m':''}</span>`;
   if(x.near===false)return `<span class="badge warn">📍 ${en?'away '+(x.dist>=1000?(x.dist/1000).toFixed(1)+'km':x.dist+'m'):'オフィスの外'}</span>`;
@@ -498,7 +499,7 @@ function rToday(){
   $('tSub').innerHTML=!isPart()||!p?'':p.before?`<span class="pill">出発まであと ${p.before} 日</span>「準備」のタブで、やることを確認しましょう。`:p.after?'<span class="pill">修了</span>おつかれさまでした！':`<span class="pill">Day ${Math.min(p.day,L)} / ${L}</span>${role()==='online'?'オンライン・オフィス留学':`${p.week}週目「${WEEKS[p.week-1]}」`}`;
   const a=myAtt(),online=role()==='online';
   let ck;
-  if(!a?.in)ck=`<div class="row"><div style="flex:1 1 160px"><div class="lx" style="font-weight:700">${online?'朝のZoomに入ったら':'オフィスに着いたら'}</div><small>${online?'ひとことでチェックイン':S.set.lat?'位置情報＋自撮りでチェックイン':'自撮り＋今日のコードでチェックイン'}</small></div><button class="pri big" data-ck="in">チェックイン</button></div>${online&&S.set.zoom?.startsWith('https://')?`<p style="margin:10px 0 0"><a href="${esc(S.set.zoom)}">朝のZoomを開く</a></p>`:''}`;
+  if(!a?.in)ck=`<div class="row"><div style="flex:1 1 160px"><div class="lx" style="font-weight:700">${online?'朝のZoomに入ったら':'オフィスに着いたら'}</div><small>${online?'ひとことでチェックイン':'位置情報＋自撮りでチェックイン（オフィスから'+office().radius+'m以内）'}</small></div><button class="pri big" data-ck="in">チェックイン</button></div>${online&&S.set.zoom?.startsWith('https://')?`<p style="margin:10px 0 0"><a href="${esc(S.set.zoom)}">朝のZoomを開く</a></p>`:''}`;
   else if(!a.out)ck=`<div class="row">${a.in.photo?`<img src="${img(a.in.photo)}" alt="チェックインの写真">`:''}<div style="flex:1"><small>チェックイン</small><div class="t">${hm(a.in.at)}</div>${online?'':ckBadge(a.in,'ja')}${late(a)?'<span class="badge warn">遅れ</span>':''}</div><button class="dark big" data-ck="out">チェックアウト</button></div>`;
   else ck=`<div class="row">${a.in.photo?`<img src="${img(a.in.photo)}" alt="">`:''}<div><small>IN</small><div class="t">${hm(a.in.at)}</div></div><div style="font-size:22px">→</div>${a.out.photo?`<img src="${img(a.out.photo)}" alt="">`:''}<div><small>OUT</small><div class="t">${hm(a.out.at)}</div></div></div><p style="margin:10px 0 0">今日もおつかれさまでした！</p>`;
     put('ckBox',ck);
@@ -821,11 +822,11 @@ function openSheet(m){
   $('shotTxt').innerHTML=online?'写真は任意です<br>（Zoomの画面などでもOK）':m==='in'?'ここをタップして<br>自撮りを撮る（オフィスで）':'ここをタップして<br>帰る前の写真を撮る';
   $('shT').textContent=m==='in'?'チェックイン':'チェックアウト';
   $('shSub').textContent=m==='in'?(online?'朝のZoomに入ったら、ひとことでチェックイン。':'オフィスで自撮りを1枚。後ろにオフィスが少し写るとベストです。'):'今日もおつかれさまでした。写真と3行のふりかえりを送りましょう。';
-  $('shInPart').style.display=m==='in'?'':'none';$('shOutPart').style.display=m==='out'?'':'none';$('shCodeBox').style.display=online||S.set.lat?'none':'';
+  $('shInPart').style.display=m==='in'?'':'none';$('shOutPart').style.display=m==='out'?'':'none';$('shCodeBox').style.display='none';
   geo=null;const lo=$('shLoc');lo.style.display='none';
-  if(!online&&S.set.lat){lo.style.display='';lo.className='loc';lo.textContent='📍 位置を確認しています…';
-    geo=GL.locate().then(g=>{if(g.error){lo.className='loc warn';lo.innerHTML=g.error==='denied'?'📍 位置情報がオフです。<br>iPhone：設定 → プライバシー → 位置情報 → Safari を「使用中のみ」にしてください。':'📍 位置がわかりませんでした（このまま送ることもできます）'}
-      else{const d=GL.dist(g,{lat:+S.set.lat,lng:+S.set.lng}),r=(+S.set.radius||200)+Math.min(g.acc||0,150);g.near=d<=r;lo.className='loc '+(g.near?'ok':'warn');lo.textContent=g.near?'📍 オフィスの近くにいます ✓':`📍 オフィスから ${d>=1000?(d/1000).toFixed(1)+'km':d+'m'} はなれています`}return g})}
+  if(!online){lo.style.display='';lo.className='loc';lo.textContent='📍 位置を確認しています…';
+    geo=GL.locate().then(g=>{if(g.error){lo.className='loc warn';lo.innerHTML=g.error==='denied'?'📍 位置情報がオフです。<br>iPhone：設定 → プライバシー → 位置情報 → Safari を「使用中のみ」にしてください。':'📍 位置がわかりませんでした。外に近い場所で、もう一度ひらいてください。'}
+      else{const o=office(),d=GL.dist(g,o),r=o.radius+Math.min(g.acc||0,100);g.near=d<=r;g.d=d;lo.className='loc '+(g.near?'ok':'warn');lo.textContent=g.near?'📍 オフィスの近くにいます ✓':`📍 オフィスから ${d>=1000?(d/1000).toFixed(1)+'km':d+'m'} はなれています。`+(mode==='in'&&mustBeNear()?`オフィスから${office().radius}m以内でチェックインできます。`:'')}return g})}
   $('sh').classList.add('on');
 }
 $('shX').onclick=()=>$('sh').classList.remove('on');
@@ -842,6 +843,8 @@ $('shGo').onclick=async()=>{
   if(photo&&!assets)return toast('写真を保存できません。スタッフに「編集者」として招待してもらってください。');
   const btn=$('shGo');btn.disabled=true;btn.textContent='送っています…';
   try{
+    if(mode==='in'&&mustBeNear()){btn.textContent='位置を確認中…';const g0=geo?await geo:null;
+      if(!g0||g0.error||!g0.near){btn.disabled=false;btn.textContent='送る';return toast(!g0||g0.error?'位置情報をオンにすると、チェックインできます':`オフィスから${office().radius}m以内でチェックインできます`)}btn.textContent='送っています…'}
     const g=geo?await geo:null,loc=g?(g.error?{loc:g.error}:{lat:g.lat,lng:g.lng,acc:g.acc}):{};
     const pid=photo?(await assets.upload(photo)).id:'',k=today(),ref=db.doc(`att/${k}_${me}`),now=Date.now();
     if(mode==='in'){
@@ -854,7 +857,7 @@ $('shGo').onclick=async()=>{
       toast('おつかれさまでした！');['shL1','shL2','shL3'].forEach(i=>$(i).value='');
     }
     $('sh').classList.remove('on');
-  }catch(e){toast(e?.code==='quota_exceeded'?'保存の容量がいっぱいです。スタッフに連絡してください。':'送れませんでした。電波を確認して、もう一度。')}
+  }catch(e){toast(e?.code==='not_at_office'?`オフィスから${office().radius}m以内でチェックインできます`:e?.code==='quota_exceeded'?'保存の容量がいっぱいです。スタッフに連絡してください。':'送れませんでした。電波を確認して、もう一度。')}
   btn.disabled=false;btn.textContent='送る';
 };
 
@@ -957,10 +960,11 @@ $('mForm').onsubmit=async e=>{e.preventDefault();
     toast('Saved / 保存しました');if(!daily)$('mView').value=date;resetM();rAdmin()}catch{toast('Could not save')}
 };
 $('sForm').oninput=()=>$('sForm').dataset.dirty=1;
-$('sForm').onsubmit=async e=>{e.preventDefault();try{await db.doc('office/settings').set({start:$('sStart').value,end:$('sEnd').value,contacts:$('sContacts').value,zoom:$('sZoom').value.trim(),due:$('sDue').value,lunch:$('sLunch').value,...(()=>{const la=parseFloat($('sLat').value),ln=parseFloat($('sLng').value),r=parseInt($('sRad').value)||200;return isFinite(la)&&isFinite(ln)?{lat:la,lng:ln,radius:r}:{}})()});delete $('sForm').dataset.dirty;toast('Saved / 保存しました')}catch{toast('Could not save')}};
+$('sForm').onsubmit=async e=>{e.preventDefault();try{await db.doc('office/settings').set({start:$('sStart').value,end:$('sEnd').value,contacts:$('sContacts').value,zoom:$('sZoom').value.trim(),due:$('sDue').value,lunch:$('sLunch').value,...(()=>{const la=parseFloat($('sLat').value),ln=parseFloat($('sLng').value),r=parseInt($('sRad').value)||300;return isFinite(la)&&isFinite(ln)?{lat:la,lng:ln,radius:r}:{}})()});delete $('sForm').dataset.dirty;toast('Saved / 保存しました')}catch{toast('Could not save')}};
+$('sOrient').onclick=()=>{$('sLat').value=OFFICE.lat;$('sLng').value=OFFICE.lng;$('sRad').value=$('sRad').value||300;$('sForm').dataset.dirty=1;$('sHereNote').textContent='Press Save. / 「保存」を押してください'};
 $('sHere').onclick=async()=>{const n=$('sHereNote');n.textContent='Finding location… / 位置を確認中…';const g=await GL.locate(20000);
   if(g.error){n.textContent=g.error==='denied'?'Location is off. Allow it in Settings. / 位置情報をオンにしてください':'Could not get location. Try again. / もう一度ためしてください';return}
-  $('sLat').value=g.lat;$('sLng').value=g.lng;if(!$('sRad').value)$('sRad').value=200;$('sForm').dataset.dirty=1;n.textContent=`OK (±${g.acc}m). Press Save. / 「保存」を押してください`};
+  $('sLat').value=g.lat;$('sLng').value=g.lng;if(!$('sRad').value)$('sRad').value=300;$('sForm').dataset.dirty=1;n.textContent=`OK (±${g.acc}m). Press Save. / 「保存」を押してください`};
 $('aCsv').onclick=async()=>{
   const rows=[['date','name','role','in','out','at_office','distance_m','code_ok','morning','learned','shadowed','tomorrow','lunch','comment']].concat(S.att.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(a=>[a.date,nameOf(a.uid),role(a.uid),hm(a.in?.at),hm(a.out?.at),a.in?.near===true?'yes':a.in?.near===false?'no':'',a.in?.dist??'',a.in?.codeOk?'yes':'no',a.in?.note,a.out?.l1,a.out?.l2,a.out?.l3,(a.lunch||[]).join(' / '),a.fb]));
   const tsv=rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
